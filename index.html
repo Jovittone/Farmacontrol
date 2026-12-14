@@ -6,82 +6,100 @@
   <title>FarmaControl PVPS — Gestão Farmacêutica</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --bg-body: #f1f5f9;
+      --primary: #01A08E;
+      --primary-hover: #03AC84;
+      --secondary-green: #4EA388;
+      --teal-accent: #35B6B4;
+      --lime-accent: #D1D782;
+      --sidebar-bg: #082f2b;
+      --sidebar-border: #114741;
+      --bg-body: #f2f7f6;
       --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --border-light: #e2e8f0;
+      --text-main: #0f2926;
+      --text-muted: #4b6662;
+      --border: #c2d6d3;
+      --border-light: #dceae8;
       --danger-bg: #fef2f2;
-      --danger-text: #b91c1c;
+      --danger-text: #E52329;
       --danger-border: #fca5a5;
       --orange-bg: #fff7ed;
-      --orange-text: #c2410c;
-      --orange-border: #fdba74;
+      --orange-text: #c2590c;
+      --orange-border: #F5A057;
       --warning-bg: #fefce8;
-      --warning-text: #a16207;
-      --warning-border: #fde047;
-      --success-bg: #f0fdf4;
-      --success-text: #15803d;
-      --success-border: #86efac;
-      --low-stock-bg: #fdf4ff;
-      --low-stock-text: #86198f;
-      --low-stock-border: #f0abfc;
+      --warning-text: #946b00;
+      --warning-border: #FDC533;
+      --success-bg: #eefaf7;
+      --success-text: #01A08E;
+      --success-border: #4EA388;
+      --low-stock-bg: #fff8eb;
+      --low-stock-text: #b85d00;
+      --low-stock-border: #F5A057;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
     body { background-color: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; font-size: 14px; }
 
-    aside { width: 260px; background-color: #0f172a; color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; border-right: 1px solid #1e293b; }
-    .brand { padding: 24px 20px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; gap: 12px; }
-    .brand-icon { width: 38px; height: 38px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; color: white; }
-    .brand h1 { font-size: 17px; font-weight: 700; }
-    .brand span { font-size: 11px; color: #94a3b8; display: block; margin-top: 2px; }
+    aside { width: 260px; background-color: var(--sidebar-bg); color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; border-right: 1px solid var(--sidebar-border); }
+    .brand { padding: 24px 20px; border-bottom: 1px solid var(--sidebar-border); display: flex; align-items: center; gap: 12px; }
+    .brand-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #01A08E, #03AC84); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; color: white; box-shadow: 0 2px 6px rgba(1, 160, 142, 0.35); }
+    .brand h1 { font-size: 17px; font-weight: 700; color: #ffffff; }
+    .brand span { font-size: 11px; color: #a7d5cf; display: block; margin-top: 2px; }
 
     nav { padding: 16px 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .nav-btn { background: transparent; border: none; color: #cbd5e1; padding: 12px 14px; text-align: left; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-    .nav-btn:hover { background-color: #1e293b; color: #ffffff; }
-    .nav-btn.active { background-color: var(--primary); color: #ffffff; font-weight: 600; }
+    .nav-btn { background: transparent; border: none; color: #cde6e3; padding: 12px 14px; text-align: left; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; transition: background-color 0.15s; }
+    .nav-btn:hover { background-color: #114741; color: #ffffff; }
+    .nav-btn.active { background-color: var(--primary); color: #ffffff; font-weight: 600; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
 
-    .sidebar-footer { padding: 16px 20px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
-    .status-dot { display: inline-block; width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; margin-right: 6px; }
+    .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--sidebar-border); font-size: 12px; color: #a7d5cf; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; background-color: #03AC84; border-radius: 50%; margin-right: 6px; }
 
     main { flex: 1; padding: 28px 32px; overflow-y: auto; max-width: calc(100vw - 260px); }
-    header.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
-    header.page-header h2 { font-size: 22px; font-weight: 700; }
+    header.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px; }
+    header.page-header h2 { font-size: 22px; font-weight: 700; color: var(--text-main); }
     header.page-header p { color: var(--text-muted); font-size: 13px; margin-top: 3px; }
 
-    .btn { padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; }
+    .scanner-bar { background: linear-gradient(90deg, #e8f6f4 0%, #f4faf9 100%); border: 1.5px solid #4EA388; border-radius: 10px; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: 0 2px 5px rgba(1, 160, 142, 0.08); }
+    .scanner-label { font-weight: 700; color: #017568; font-size: 13px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .scanner-input-wrap { flex: 1; min-width: 240px; display: flex; gap: 8px; }
+    .scanner-input { border: 1.5px solid #01A08E !important; background-color: #ffffff; font-weight: 600; letter-spacing: 0.4px; }
+    .scanner-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(1, 160, 142, 0.22); }
+    .scanner-hint { font-size: 12px; color: var(--text-muted); width: 100%; margin-top: -6px; }
+
+    .btn { padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
     .btn-primary { background-color: var(--primary); color: white; }
     .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-secondary { background-color: var(--secondary-green); color: white; }
+    .btn-secondary:hover { background-color: #3d8770; }
     .btn-outline { background-color: white; border-color: var(--border); color: var(--text-main); }
-    .btn-outline:hover { background-color: #f8fafc; border-color: #94a3b8; }
-    .btn-danger { background-color: #dc2626; color: white; }
-    .btn-danger:hover { background-color: #b91c1c; }
+    .btn-outline:hover { background-color: #eef7f5; border-color: var(--primary); }
+    .btn-danger { background-color: #E52329; color: white; }
+    .btn-danger:hover { background-color: #c41b20; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
-    .btn-in { background-color: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
-    .btn-out { background-color: #fff1f2; color: #be123c; border: 1px solid #fda4af; }
+    .btn-in { background-color: #eefaf7; color: #017a6c; border: 1px solid #4EA388; }
+    .btn-in:hover { background-color: #d9f3ed; }
+    .btn-out { background-color: #fef2f2; color: #E52329; border: 1px solid #fca5a5; }
+    .btn-out:hover { background-color: #fee2e2; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 26px; }
-    .kpi-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 10px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); }
-    .kpi-card.kpi-warn { border-left-color: #ea580c; }
-    .kpi-card.kpi-low { border-left-color: #9333ea; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(15, 41, 38, 0.04); border-left: 4px solid var(--primary); }
+    .kpi-card.kpi-teal { border-left-color: var(--teal-accent); }
+    .kpi-card.kpi-warn { border-left-color: #F5A057; }
+    .kpi-card.kpi-low { border-left-color: #E5262B; }
     .kpi-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; }
-    .kpi-value { font-size: 28px; font-weight: 800; margin: 8px 0 4px; }
+    .kpi-value { font-size: 28px; font-weight: 800; margin: 8px 0 4px; color: var(--text-main); }
     .kpi-sub { font-size: 12px; color: var(--text-muted); }
 
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 20px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(15, 41, 38, 0.04); margin-bottom: 20px; }
 
-    .filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; margin-bottom: 18px; }
+    .filter-bar { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; margin-bottom: 18px; }
     input, select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; color: var(--text-main); background-color: white; }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
 
     .table-wrapper { overflow-x: auto; border: 1px solid var(--border-light); border-radius: 8px; }
     table { width: 100%; border-collapse: collapse; text-align: left; background: white; }
-    th { background-color: #f8fafc; color: var(--text-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; padding: 12px 14px; border-bottom: 2px solid var(--border-light); white-space: nowrap; }
+    th { background-color: #eef6f5; color: var(--text-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; padding: 12px 14px; border-bottom: 2px solid var(--border-light); white-space: nowrap; }
     td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
     tr.row-expired td { background-color: #fef2f2; }
     tr.row-expiring-30 td { background-color: #fff7ed; }
@@ -92,27 +110,27 @@
     .badge-60 { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
     .badge-ok { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
     .badge-low { background: var(--low-stock-bg); color: var(--low-stock-text); border-color: var(--low-stock-border); margin-top: 4px; }
-    .badge-loc { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .badge-ean { background: #e6f7f6; color: #017568; border-color: #35B6B4; font-family: monospace; font-size: 11px; }
 
     .med-name { font-weight: 700; font-size: 14px; }
     .med-dcb { font-size: 12px; color: var(--text-muted); }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(8, 47, 43, 0.6); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: white; border-radius: 10px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); }
-    .modal-header { padding: 18px 22px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h3 { font-size: 17px; font-weight: 700; }
+    .modal { background: white; border-radius: 10px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25); }
+    .modal-header { padding: 18px 22px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; background-color: #f4faf9; }
+    .modal-header h3 { font-size: 17px; font-weight: 700; color: #082f2b; }
     .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); }
     .modal-body { padding: 22px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: span 2; }
-    label { font-size: 12px; font-weight: 700; }
-    .modal-footer { padding: 16px 22px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; gap: 10px; background: #f8fafc; }
+    label { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .modal-footer { padding: 16px 22px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; gap: 10px; background: #f4faf9; }
 
     .backup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .backup-box { border: 1px solid var(--border-light); border-radius: 8px; padding: 20px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .backup-box h4 { font-size: 15px; margin-bottom: 4px; }
+    .backup-box { border: 1px solid var(--border-light); border-radius: 8px; padding: 20px; background: #f7fbfa; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .backup-box h4 { font-size: 15px; margin-bottom: 4px; color: #082f2b; }
     .backup-box p { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
     .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
 
@@ -149,13 +167,22 @@
   </aside>
 
   <main>
+    <div class="scanner-bar">
+      <div class="scanner-label">🔫 Leitor USB (Código de Barras):</div>
+      <div class="scanner-input-wrap">
+        <input type="text" id="barcode-scanner-input" class="scanner-input" placeholder="Clique aqui e bipe o código de barras da embalagem..." onkeydown="fcHandleScanKey(event)">
+        <button type="button" class="btn btn-primary" onclick="fcProcessBarcode()">Buscar / Bipar</button>
+      </div>
+      <div class="scanner-hint">Se o código já estiver cadastrado, abre automaticamente a saída no lote com vencimento mais próximo (PVPS). Se for novo, abre o cadastro preenchido.</div>
+    </div>
+
     <section id="tab-dashboard" class="tab-content active">
       <header class="page-header">
         <div>
           <h2>Painel de Monitoramento Farmacêutico</h2>
           <p>Visão geral de criticidade, vencimentos PVPS e níveis de reposição.</p>
         </div>
-        <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Cadastrar Medicamento / Lote</button>
+        <button type="button" class="btn btn-primary" onclick="fcOpenNew('')">+ Cadastrar Medicamento / Lote</button>
       </header>
 
       <div class="kpi-grid">
@@ -164,7 +191,7 @@
           <div class="kpi-value" id="kpi-total-items">0</div>
           <div class="kpi-sub">Registros ativos por lote</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-teal">
           <div class="kpi-title">Unidades em Estoque</div>
           <div class="kpi-value" id="kpi-total-units">0</div>
           <div class="kpi-sub">Soma física total disponível</div>
@@ -177,12 +204,12 @@
         <div class="kpi-card kpi-low">
           <div class="kpi-title">Abaixo do Estoque Mínimo</div>
           <div class="kpi-value" id="kpi-low-stock">0</div>
-          <div class="kpi-sub">Necessitam pedido de compra</div>
+          <div class="kpi-sub">Saldo menor que o mínimo</div>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom: 14px; font-size: 16px;">⚠️ Prioridade de Atenção (Vencimentos Críticos & Estoque Baixo)</h3>
+        <h3 style="margin-bottom: 14px; font-size: 16px; color: #082f2b;">⚠️ Prioridade de Atenção (Vencimentos Críticos & Estoque Baixo)</h3>
         <div class="table-wrapper">
           <table>
             <thead>
@@ -192,7 +219,6 @@
                 <th>Validade</th>
                 <th>Status Validade</th>
                 <th>Qtd. Atual / Mín.</th>
-                <th>Localização</th>
                 <th>Ação Rápida</th>
               </tr>
             </thead>
@@ -208,22 +234,19 @@
           <h2>Estoque Atual — Ordenação PVPS</h2>
           <p>Ordenado automaticamente do vencimento mais próximo para o mais distante (Primeiro que Vence, Primeiro que Sai).</p>
         </div>
-        <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Novo Medicamento / Lote</button>
+        <button type="button" class="btn btn-primary" onclick="fcOpenNew('')">+ Novo Medicamento / Lote</button>
       </header>
 
       <div class="card">
         <div class="filter-bar">
-          <input type="text" id="search-input" oninput="fcRenderInventory()" placeholder="Buscar por Nome Comercial, Princípio Ativo (DCB), Lote ou Fabricante...">
+          <input type="text" id="search-input" oninput="fcRenderInventory()" placeholder="Buscar por Nome Comercial, Princípio Ativo (DCB), Lote, Fabricante ou Código de Barras...">
           <select id="filter-status" onchange="fcRenderInventory()">
             <option value="all">Todos os Status</option>
             <option value="expired">🔴 Vencidos</option>
             <option value="30">🟠 Vence em até 30 dias</option>
             <option value="60">🟡 Vence em até 60 dias</option>
             <option value="ok">🟢 Validade Normal (&gt; 60 dias)</option>
-            <option value="low">🟣 Estoque Baixo (≤ Mínimo)</option>
-          </select>
-          <select id="filter-location" onchange="fcRenderInventory()">
-            <option value="all">Todas as Localizações</option>
+            <option value="low">⚠️ Estoque Baixo (&lt; Mínimo)</option>
           </select>
           <button type="button" class="btn btn-outline" onclick="fcClearFilters()">Limpar Filtros</button>
         </div>
@@ -234,10 +257,10 @@
               <tr>
                 <th>Medicamento / DCB</th>
                 <th>Apresentação & Fabricante</th>
+                <th>Cód. Barras (EAN)</th>
                 <th>Lote</th>
                 <th>Validade (PVPS)</th>
                 <th>Saldo Atual</th>
-                <th>Armazenamento</th>
                 <th>Movimentar / Editar</th>
               </tr>
             </thead>
@@ -296,7 +319,7 @@
         <div class="backup-box">
           <div>
             <h4>📤 Exportar Backup Completo (.JSON)</h4>
-            <p>Gera um arquivo com todo o cadastro de medicamentos, lotes e histórico de auditoria.</p>
+            <p>Gera um arquivo com todo o cadastro de medicamentos, códigos de barras, lotes e histórico de auditoria.</p>
           </div>
           <button type="button" class="btn btn-primary" onclick="fcExportJSON()">Baixar Backup (.JSON)</button>
         </div>
@@ -323,10 +346,10 @@
         <div class="backup-box">
           <div>
             <h4>🧪 Dados de Teste & Reset</h4>
-            <p>Carregue 5 medicamentos fictícios para testar o sistema ou limpe todos os registros.</p>
+            <p>Carregue 5 medicamentos fictícios (com códigos EAN para testar o leitor) ou limpe todos os registros.</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-outline" onclick="fcLoadSample()">Carregar Dados de Exemplo</button>
+            <button type="button" class="btn btn-secondary" onclick="fcLoadSample()">Carregar Dados de Exemplo</button>
             <button type="button" class="btn btn-danger" onclick="fcClearAll()">Limpar Todos os Dados</button>
           </div>
         </div>
@@ -344,6 +367,10 @@
         <div class="modal-body">
           <input type="hidden" id="med-id">
           <div class="form-grid">
+            <div class="form-group full">
+              <label for="med-barcode">Código de Barras (EAN / GTIN) — Bipe aqui para preencher automático se já existir</label>
+              <input type="text" id="med-barcode" placeholder="Ex.: 7891058001234" onkeydown="fcHandleModalBarcodeKey(event)" onblur="fcAutofillByBarcode()">
+            </div>
             <div class="form-group">
               <label for="med-commercial">Nome Comercial *</label>
               <input type="text" id="med-commercial" required placeholder="Ex.: Tylenol / Genérico">
@@ -373,19 +400,8 @@
               <input type="number" id="med-qty" min="0" required placeholder="0">
             </div>
             <div class="form-group">
-              <label for="med-min-qty">Estoque Mínimo (Alerta) *</label>
-              <input type="number" id="med-min-qty" min="0" required placeholder="10">
-            </div>
-            <div class="form-group full">
-              <label for="med-location">Condição de Armazenamento / Localização *</label>
-              <input type="text" id="med-location" list="location-suggestions" required placeholder="Ex.: Prateleira A1, Termolábil (2°C a 8°C), Armário de Controlados">
-              <datalist id="location-suggestions">
-                <option value="Prateleira A1 - Uso Geral"></option>
-                <option value="Prateleira B2 - Antibióticos"></option>
-                <option value="Termolábil / Geladeira (2°C a 8°C)"></option>
-                <option value="Armário de Controlados (Portaria 344/98)"></option>
-                <option value="Área de Quarentena / Segregados"></option>
-              </datalist>
+              <label for="med-min-qty">Estoque Mínimo (Alerta se menor) *</label>
+              <input type="number" id="med-min-qty" min="0" required placeholder="2">
             </div>
             <div class="form-group full" id="initial-operator-group">
               <label for="med-operator">Responsável pelo Cadastro Inicial *</label>
@@ -411,14 +427,14 @@
         <div class="modal-body">
           <input type="hidden" id="mov-med-id">
           <input type="hidden" id="mov-type">
-          <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-light); margin-bottom: 16px;">
-            <div style="font-weight: 700; font-size: 14px;" id="mov-med-info">Medicamento</div>
+          <div style="background: #eef6f5; padding: 12px; border-radius: 6px; border: 1px solid var(--border-light); margin-bottom: 16px;">
+            <div style="font-weight: 700; font-size: 14px; color: #082f2b;" id="mov-med-info">Medicamento</div>
             <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;" id="mov-batch-info">Lote | Saldo atual: 0</div>
           </div>
           <div class="form-grid">
             <div class="form-group">
               <label for="mov-qty">Quantidade *</label>
-              <input type="number" id="mov-qty" min="1" required placeholder="Ex.: 5">
+              <input type="number" id="mov-qty" min="1" required placeholder="Ex.: 1">
             </div>
             <div class="form-group">
               <label for="mov-reason">Motivo *</label>
@@ -439,8 +455,8 @@
   </div>
 
   <script>
-    var FC_KEY_MEDS = 'farmacontrol_meds_v2';
-    var FC_KEY_LOGS = 'farmacontrol_logs_v2';
+    var FC_KEY_MEDS = 'farmacontrol_meds_v3';
+    var FC_KEY_LOGS = 'farmacontrol_logs_v3';
     var fcMeds = [];
     var fcLogs = [];
     var fcHasStorage = true;
@@ -456,11 +472,13 @@
         document.getElementById('last-saved-label').textContent = 'JS Ativo ✓';
       } catch (err) {
         fcHasStorage = false;
-        document.getElementById('storage-dot').style.backgroundColor = '#f59e0b';
+        document.getElementById('storage-dot').style.backgroundColor = '#F5A057';
         document.getElementById('storage-mode-label').textContent = 'Modo Memória';
         document.getElementById('last-saved-label').textContent = 'JS Ativo ✓ (Sem disco)';
       }
       fcRefresh();
+      var scanInput = document.getElementById('barcode-scanner-input');
+      if (scanInput) scanInput.focus();
     }
 
     function fcPersist() {
@@ -525,25 +543,89 @@
       });
     }
 
+    function fcHandleScanKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fcProcessBarcode();
+      }
+    }
+
+    function fcProcessBarcode() {
+      var input = document.getElementById('barcode-scanner-input');
+      var code = (input.value || '').trim();
+      if (!code) {
+        input.focus();
+        return;
+      }
+      input.value = '';
+
+      var sorted = fcSortedMeds();
+      var matches = [];
+      for (var i = 0; i < sorted.length; i++) {
+        if ((sorted[i].barcode || '').trim() === code) {
+          matches.push(sorted[i]);
+        }
+      }
+
+      if (matches.length === 0) {
+        fcOpenNew(code);
+        return;
+      }
+
+      var targetMed = null;
+      for (var j = 0; j < matches.length; j++) {
+        if (Number(matches[j].qty) > 0) {
+          targetMed = matches[j];
+          break;
+        }
+      }
+      if (!targetMed) {
+        targetMed = matches[0];
+      }
+
+      if (Number(targetMed.qty) > 0) {
+        fcOpenMov(targetMed.id, 'SAIDA');
+        setTimeout(function() {
+          var qEl = document.getElementById('mov-qty');
+          if (qEl) { qEl.value = 1; qEl.focus(); qEl.select(); }
+        }, 50);
+      } else {
+        fcOpenMov(targetMed.id, 'ENTRADA');
+        setTimeout(function() {
+          var qEl = document.getElementById('mov-qty');
+          if (qEl) { qEl.focus(); }
+        }, 50);
+      }
+    }
+
+    function fcHandleModalBarcodeKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fcAutofillByBarcode();
+        document.getElementById('med-batch').focus();
+      }
+    }
+
+    function fcAutofillByBarcode() {
+      var id = document.getElementById('med-id').value;
+      if (id) return;
+      var code = (document.getElementById('med-barcode').value || '').trim();
+      if (!code) return;
+      for (var i = 0; i < fcMeds.length; i++) {
+        if ((fcMeds[i].barcode || '').trim() === code) {
+          var ref = fcMeds[i];
+          if (!document.getElementById('med-commercial').value) document.getElementById('med-commercial').value = ref.commercial;
+          if (!document.getElementById('med-dcb').value) document.getElementById('med-dcb').value = ref.dcb;
+          if (!document.getElementById('med-presentation').value) document.getElementById('med-presentation').value = ref.presentation;
+          if (!document.getElementById('med-manufacturer').value) document.getElementById('med-manufacturer').value = ref.manufacturer;
+          if (!document.getElementById('med-min-qty').value) document.getElementById('med-min-qty').value = ref.minQty;
+          break;
+        }
+      }
+    }
+
     function fcRefresh() {
       try {
-        var locSelect = document.getElementById('filter-location');
-        if (locSelect) {
-          var prev = locSelect.value;
-          var map = {};
-          for (var i = 0; i < fcMeds.length; i++) {
-            map[fcMeds[i].location] = true;
-          }
-          var locs = Object.keys(map).sort();
-          locSelect.innerHTML = '<option value="all">Todas as Localizações</option>';
-          for (var j = 0; j < locs.length; j++) {
-            var opt = document.createElement('option');
-            opt.value = locs[j];
-            opt.textContent = locs[j];
-            locSelect.appendChild(opt);
-          }
-          if (map[prev]) locSelect.value = prev;
-        }
         fcRenderDashboard();
         fcRenderInventory();
         fcRenderMovements();
@@ -561,7 +643,7 @@
         var m = sorted[i];
         totalUnits += Number(m.qty);
         var st = fcExpStatus(m.expiry);
-        var isLow = Number(m.qty) <= Number(m.minQty);
+        var isLow = Number(m.qty) < Number(m.minQty);
         if (st.code !== 'ok') expCount++;
         if (isLow) lowCount++;
         if (st.code !== 'ok' || isLow) {
@@ -576,7 +658,7 @@
 
       var tbody = document.getElementById('dashboard-alerts-body');
       if (alerts.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">✅ Nenhum alerta crítico no momento.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">✅ Nenhum alerta crítico no momento.</td></tr>';
         return;
       }
 
@@ -590,7 +672,6 @@
           '<td>' + fcDateBR(item.m.expiry) + '</td>' +
           '<td><span class="badge ' + item.st.cls + '">' + item.st.label + '</span></td>' +
           '<td><strong>' + item.m.qty + '</strong> / <span style="color:var(--text-muted)">' + item.m.minQty + '</span>' + (item.isLow ? '<br><span class="badge badge-low">Estoque Baixo</span>' : '') + '</td>' +
-          '<td><span class="badge badge-loc">' + fcEsc(item.m.location) + '</span></td>' +
           '<td><button type="button" class="btn btn-sm btn-out" onclick="fcOpenMov(\'' + item.m.id + '\', \'SAIDA\')">- Saída</button> <button type="button" class="btn btn-sm btn-in" onclick="fcOpenMov(\'' + item.m.id + '\', \'ENTRADA\')">+ Entrada</button></td>' +
           '</tr>';
       }
@@ -600,18 +681,17 @@
     function fcRenderInventory() {
       var search = (document.getElementById('search-input').value || '').toLowerCase().trim();
       var statusF = document.getElementById('filter-status').value;
-      var locF = document.getElementById('filter-location').value;
       var sorted = fcSortedMeds();
       var rows = [];
 
       for (var i = 0; i < sorted.length; i++) {
         var m = sorted[i];
         var st = fcExpStatus(m.expiry);
-        var isLow = Number(m.qty) <= Number(m.minQty);
-        var matchTxt = !search || m.commercial.toLowerCase().indexOf(search) !== -1 || m.dcb.toLowerCase().indexOf(search) !== -1 || m.batch.toLowerCase().indexOf(search) !== -1 || m.manufacturer.toLowerCase().indexOf(search) !== -1;
-        var matchLoc = locF === 'all' || m.location === locF;
+        var isLow = Number(m.qty) < Number(m.minQty);
+        var bcode = (m.barcode || '').toLowerCase();
+        var matchTxt = !search || m.commercial.toLowerCase().indexOf(search) !== -1 || m.dcb.toLowerCase().indexOf(search) !== -1 || m.batch.toLowerCase().indexOf(search) !== -1 || m.manufacturer.toLowerCase().indexOf(search) !== -1 || bcode.indexOf(search) !== -1;
         var matchSt = statusF === 'all' ? true : (statusF === 'low' ? isLow : st.code === statusF);
-        if (matchTxt && matchLoc && matchSt) {
+        if (matchTxt && matchSt) {
           rows.push({ m: m, st: st, isLow: isLow });
         }
       }
@@ -626,13 +706,14 @@
       for (var j = 0; j < rows.length; j++) {
         var r = rows[j];
         var rowCls = r.st.code === 'expired' ? 'row-expired' : (r.st.code === '30' ? 'row-expiring-30' : '');
+        var eanBadge = r.m.barcode ? '<span class="badge badge-ean">' + fcEsc(r.m.barcode) + '</span>' : '<span style="color:var(--text-muted);font-size:12px;">Sem EAN</span>';
         html += '<tr class="' + rowCls + '">' +
           '<td><div class="med-name">' + fcEsc(r.m.commercial) + '</div><div class="med-dcb">' + fcEsc(r.m.dcb) + '</div></td>' +
           '<td><div>' + fcEsc(r.m.presentation) + '</div><div class="med-dcb">Fab.: ' + fcEsc(r.m.manufacturer) + '</div></td>' +
+          '<td>' + eanBadge + '</td>' +
           '<td><strong>' + fcEsc(r.m.batch) + '</strong></td>' +
           '<td><div style="font-weight: 600;">' + fcDateBR(r.m.expiry) + '</div><span class="badge ' + r.st.cls + '">' + r.st.label + '</span></td>' +
           '<td><div style="font-size: 15px; font-weight: 700;">' + r.m.qty + ' un.</div><div class="med-dcb">Mínimo: ' + r.m.minQty + '</div>' + (r.isLow ? '<span class="badge badge-low">Reposição Necessária</span>' : '') + '</td>' +
-          '<td><span class="badge badge-loc">' + fcEsc(r.m.location) + '</span></td>' +
           '<td><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-in" onclick="fcOpenMov(\'' + r.m.id + '\', \'ENTRADA\')">+ Entrada</button><button type="button" class="btn btn-sm btn-out" onclick="fcOpenMov(\'' + r.m.id + '\', \'SAIDA\')">- Saída</button><button type="button" class="btn btn-sm btn-outline" onclick="fcOpenEdit(\'' + r.m.id + '\')">✏️</button></div></td>' +
           '</tr>';
       }
@@ -642,7 +723,6 @@
     function fcClearFilters() {
       document.getElementById('search-input').value = '';
       document.getElementById('filter-status').value = 'all';
-      document.getElementById('filter-location').value = 'all';
       fcRenderInventory();
     }
 
@@ -681,14 +761,22 @@
       tbody.innerHTML = html;
     }
 
-    function fcOpenNew() {
+    function fcOpenNew(prefillBarcode) {
       document.getElementById('med-form').reset();
       document.getElementById('med-id').value = '';
-      document.getElementById('med-modal-title').textContent = 'Cadastrar Novo Medicamento / Lote';
+      document.getElementById('med-barcode').value = prefillBarcode || '';
+      document.getElementById('med-modal-title').textContent = prefillBarcode ? 'Novo Cadastro (Código Bipado)' : 'Cadastrar Novo Medicamento / Lote';
       document.getElementById('initial-operator-group').style.display = 'flex';
       document.getElementById('med-operator').required = true;
       document.getElementById('med-qty').disabled = false;
       document.getElementById('med-modal').classList.add('open');
+      setTimeout(function() {
+        if (prefillBarcode) {
+          document.getElementById('med-commercial').focus();
+        } else {
+          document.getElementById('med-barcode').focus();
+        }
+      }, 50);
     }
 
     function fcOpenEdit(id) {
@@ -698,6 +786,7 @@
       }
       if (!m) return;
       document.getElementById('med-id').value = m.id;
+      document.getElementById('med-barcode').value = m.barcode || '';
       document.getElementById('med-commercial').value = m.commercial;
       document.getElementById('med-dcb').value = m.dcb;
       document.getElementById('med-presentation').value = m.presentation;
@@ -707,7 +796,6 @@
       document.getElementById('med-qty').value = m.qty;
       document.getElementById('med-qty').disabled = true;
       document.getElementById('med-min-qty').value = m.minQty;
-      document.getElementById('med-location').value = m.location;
       document.getElementById('initial-operator-group').style.display = 'none';
       document.getElementById('med-operator').required = false;
       document.getElementById('med-modal-title').textContent = 'Editar Dados Cadastrais do Lote';
@@ -717,6 +805,7 @@
     function fcSaveMed(e) {
       e.preventDefault();
       var id = document.getElementById('med-id').value;
+      var barcode = document.getElementById('med-barcode').value.trim();
       var commercial = document.getElementById('med-commercial').value.trim();
       var dcb = document.getElementById('med-dcb').value.trim();
       var presentation = document.getElementById('med-presentation').value.trim();
@@ -725,12 +814,12 @@
       var expiry = document.getElementById('med-expiry').value;
       var qty = parseInt(document.getElementById('med-qty').value, 10);
       var minQty = parseInt(document.getElementById('med-min-qty').value, 10);
-      var location = document.getElementById('med-location').value.trim();
       var operator = document.getElementById('med-operator').value.trim();
 
       if (id) {
         for (var i = 0; i < fcMeds.length; i++) {
           if (fcMeds[i].id === id) {
+            fcMeds[i].barcode = barcode;
             fcMeds[i].commercial = commercial;
             fcMeds[i].dcb = dcb;
             fcMeds[i].presentation = presentation;
@@ -738,13 +827,13 @@
             fcMeds[i].batch = batch;
             fcMeds[i].expiry = expiry;
             fcMeds[i].minQty = minQty;
-            fcMeds[i].location = location;
             break;
           }
         }
       } else {
         fcMeds.push({
           id: 'med_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          barcode: barcode,
           commercial: commercial,
           dcb: dcb,
           presentation: presentation,
@@ -752,8 +841,7 @@
           batch: batch,
           expiry: expiry,
           qty: qty,
-          minQty: minQty,
-          location: location
+          minQty: minQty
         });
         if (qty > 0) {
           var now = new Date();
@@ -772,6 +860,8 @@
       fcPersist();
       fcCloseModal('med-modal');
       fcRefresh();
+      var scanInput = document.getElementById('barcode-scanner-input');
+      if (scanInput) scanInput.focus();
     }
 
     function fcOpenMov(medId, type) {
@@ -784,7 +874,7 @@
       document.getElementById('mov-med-id').value = m.id;
       document.getElementById('mov-type').value = type;
       var isIn = type === 'ENTRADA';
-      document.getElementById('mov-modal-title').textContent = isIn ? 'Registrar Entrada de Estoque' : 'Registrar Saída / Dispensação';
+      document.getElementById('mov-modal-title').textContent = isIn ? 'Registrar Entrada de Estoque' : 'Registrar Saída / Dispensação (PVPS)';
       document.getElementById('mov-med-info').textContent = m.commercial + ' (' + m.dcb + ') — ' + m.presentation;
       document.getElementById('mov-batch-info').textContent = 'Lote: ' + m.batch + ' | Validade: ' + fcDateBR(m.expiry) + ' | Saldo atual: ' + m.qty + ' un.';
 
@@ -840,6 +930,8 @@
       fcPersist();
       fcCloseModal('mov-modal');
       fcRefresh();
+      var scanInput = document.getElementById('barcode-scanner-input');
+      if (scanInput) scanInput.focus();
     }
 
     function fcDownload(blob, filename) {
@@ -882,12 +974,12 @@
     }
 
     function fcExportInvCSV() {
-      var headers = ['Nome Comercial', 'Principio Ativo (DCB)', 'Apresentacao', 'Fabricante', 'Lote', 'Validade', 'Status', 'Qtd Atual', 'Estoque Minimo', 'Localizacao'];
+      var headers = ['Codigo de Barras', 'Nome Comercial', 'Principio Ativo (DCB)', 'Apresentacao', 'Fabricante', 'Lote', 'Validade', 'Status', 'Qtd Atual', 'Estoque Minimo'];
       var sorted = fcSortedMeds();
       var lines = [headers.join(';')];
       for (var i = 0; i < sorted.length; i++) {
         var m = sorted[i];
-        var vals = [m.commercial, m.dcb, m.presentation, m.manufacturer, m.batch, fcDateBR(m.expiry), fcExpStatus(m.expiry).label, m.qty, m.minQty, m.location];
+        var vals = [m.barcode || '', m.commercial, m.dcb, m.presentation, m.manufacturer, m.batch, fcDateBR(m.expiry), fcExpStatus(m.expiry).label, m.qty, m.minQty];
         lines.push(vals.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'));
       }
       fcDownload(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), 'inventario_pvps_' + new Date().toISOString().slice(0, 10) + '.csv');
@@ -912,19 +1004,19 @@
         return dt.toISOString().slice(0, 10);
       }
       fcMeds = [
-        { id: 's1', commercial: 'Amoxil BD', dcb: 'Amoxicilina Tri-hidratada', presentation: 'Suspensão Oral 400 mg/5 mL', manufacturer: 'GSK', batch: 'AMX9021', expiry: addDays(18), qty: 12, minQty: 15, location: 'Prateleira B2 - Antibióticos' },
-        { id: 's2', commercial: 'Novalgina', dcb: 'Dipirona Monoidratada', presentation: 'Comprimido 1 g', manufacturer: 'Sanofi', batch: 'DIP4410', expiry: addDays(-5), qty: 4, minQty: 20, location: 'Área de Quarentena / Segregados' },
-        { id: 's3', commercial: 'Lantus SoloStar', dcb: 'Insulina Glargina', presentation: 'Solução Injetável 100 UI/mL', manufacturer: 'Sanofi', batch: 'INS7782', expiry: addDays(45), qty: 8, minQty: 10, location: 'Termolábil / Geladeira (2°C a 8°C)' },
-        { id: 's4', commercial: 'Rivotril', dcb: 'Clonazepam', presentation: 'Comprimido 2 mg', manufacturer: 'Biopas', batch: 'CLO1129', expiry: addDays(210), qty: 35, minQty: 15, location: 'Armário de Controlados (Portaria 344/98)' },
-        { id: 's5', commercial: 'Losartana Potássica Genérico', dcb: 'Losartana Potássica', presentation: 'Comprimido Revestido 50 mg', manufacturer: 'Medley', batch: 'LOS5530', expiry: addDays(340), qty: 120, minQty: 40, location: 'Prateleira A1 - Uso Geral' }
+        { id: 's1', barcode: '7896015512341', commercial: 'Amoxil BD', dcb: 'Amoxicilina Tri-hidratada', presentation: 'Suspensão Oral 400 mg/5 mL', manufacturer: 'GSK', batch: 'AMX9021', expiry: addDays(18), qty: 2, minQty: 3 },
+        { id: 's2', barcode: '7891058004512', commercial: 'Novalgina', dcb: 'Dipirona Monoidratada', presentation: 'Comprimido 1 g', manufacturer: 'Sanofi', batch: 'DIP4410', expiry: addDays(-5), qty: 1, minQty: 5 },
+        { id: 's3', barcode: '7891058009883', commercial: 'Lantus SoloStar', dcb: 'Insulina Glargina', presentation: 'Solução Injetável 100 UI/mL', manufacturer: 'Sanofi', batch: 'INS7782', expiry: addDays(45), qty: 2, minQty: 2 },
+        { id: 's4', barcode: '7896226501129', commercial: 'Rivotril', dcb: 'Clonazepam', presentation: 'Comprimido 2 mg', manufacturer: 'Biopas', batch: 'CLO1129', expiry: addDays(210), qty: 10, minQty: 2 },
+        { id: 's5', barcode: '7896422505530', commercial: 'Losartana Potássica Genérico', dcb: 'Losartana Potássica', presentation: 'Comprimido Revestido 50 mg', manufacturer: 'Medley', batch: 'LOS5530', expiry: addDays(340), qty: 25, minQty: 5 }
       ];
       fcLogs = [
-        { id: 'ls1', timestamp: new Date().toLocaleDateString('pt-BR') + ' 08:30:00', type: 'ENTRADA', medName: 'Losartana Potássica Genérico (Losartana Potássica) - Comprimido Revestido 50 mg', batch: 'LOS5530', qty: 120, reason: 'Reposição / Compra', operator: 'Farm. Resp.' },
-        { id: 'ls2', timestamp: new Date().toLocaleDateString('pt-BR') + ' 09:15:00', type: 'SAIDA', medName: 'Amoxil BD (Amoxicilina Tri-hidratada) - Suspensão Oral 400 mg/5 mL', batch: 'AMX9021', qty: 3, reason: 'Dispensação', operator: 'Farm. Resp.' }
+        { id: 'ls1', timestamp: new Date().toLocaleDateString('pt-BR') + ' 08:30:00', type: 'ENTRADA', medName: 'Losartana Potássica Genérico (Losartana Potássica) - Comprimido Revestido 50 mg', batch: 'LOS5530', qty: 25, reason: 'Reposição / Compra', operator: 'Farm. Resp.' },
+        { id: 'ls2', timestamp: new Date().toLocaleDateString('pt-BR') + ' 09:15:00', type: 'SAIDA', medName: 'Amoxil BD (Amoxicilina Tri-hidratada) - Suspensão Oral 400 mg/5 mL', batch: 'AMX9021', qty: 1, reason: 'Dispensação', operator: 'Farm. Resp.' }
       ];
       fcPersist();
       fcRefresh();
-      alert('5 medicamentos de exemplo carregados com sucesso!');
+      alert('5 medicamentos de exemplo carregados!');
     }
 
     function fcClearAll() {
