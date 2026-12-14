@@ -280,8 +280,8 @@
     /* Modais */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #ffffff; width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
-    .modal-sm { max-width: 440px; z-index: 1001; }
+    .modal { background: #ffffff; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .modal-sm { max-width: 440px; z-index: 1002; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
     .modal-header h3 { font-size: 17px; color: #0f172a; }
     .close-btn { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted); }
@@ -295,6 +295,66 @@
     .input-with-btn select { flex: 1; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 
+    /* Seção de Múltiplos Lotes no Cadastro */
+    .batches-panel {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .batches-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .batches-header h4 { font-size: 13.5px; color: #0f172a; font-weight: 700; }
+    .batch-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr 0.85fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #ffffff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+    .batch-row input {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      width: 100%;
+    }
+    .batch-row-labels {
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr 0.85fr 34px;
+      gap: 8px;
+      padding: 0 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .btn-remove-row {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-remove-row:hover { background: #fecaca; }
+
     /* Visor Câmera 2D */
     #qr-reader { width: 100%; border-radius: 14px; overflow: hidden; border: 2px solid var(--inscer-teal); background: #0f172a; }
 
@@ -305,6 +365,8 @@
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
       .form-group.full { grid-column: span 1; }
+      .batch-row { grid-template-columns: 1fr 1fr; }
+      .batch-row-labels { display: none; }
     }
   </style>
 </head>
@@ -459,7 +521,7 @@
           <h2>Estoque Completo (PVPS)</h2>
           <p class="section-subtitle">Gerencie lotes, entradas, dispensações e baixas por vencimento.</p>
         </div>
-        <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Cadastrar Lote</button>
+        <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Cadastrar Lote(s)</button>
       </div>
 
       <div class="card-box">
@@ -556,7 +618,7 @@
   <div id="modal-scanner" class="modal-backdrop">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Leitor 2D / DataMatrix (Câmera)</h3>
+        <h3 id="scanner-modal-title">Leitor 2D / DataMatrix (Câmera)</h3>
         <button type="button" class="close-btn" onclick="fcStopCameraScanner()">&times;</button>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
@@ -570,15 +632,14 @@
     </div>
   </div>
 
-  <!-- MODAL NOVO / EDITAR MEDICAMENTO -->
+  <!-- MODAL NOVO MEDICAMENTO (COM MÚLTIPLOS LOTES NA MESMA BIPAGEM) -->
   <div id="modal-item" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="modal-item-title">Cadastrar Novo Lote Farmacêutico</h3>
+        <h3 id="modal-item-title">Cadastrar Medicamento &amp; Lotes (Bipagem Única)</h3>
         <button type="button" class="close-btn" onclick="fcCloseModal('modal-item')">&times;</button>
       </div>
       <form onsubmit="fcSaveItem(event)">
-        <input type="hidden" id="item-id">
         <div class="form-grid">
           <div class="form-group">
             <label>Código de Barras (EAN / GTIN)</label>
@@ -630,22 +691,10 @@
             <input type="text" id="item-dosage" required placeholder="Ex: 1,0 mmol/mL - Frasco 15mL">
           </div>
           <div class="form-group">
-            <label>Lote *</label>
-            <input type="text" id="item-batch" required placeholder="Ex: L2026A">
-          </div>
-          <div class="form-group">
-            <label>Data de Validade *</label>
-            <input type="date" id="item-expiry" required>
-          </div>
-          <div class="form-group">
-            <label>Quantidade Inicial *</label>
-            <input type="number" id="item-qty" min="0" required value="10">
-          </div>
-          <div class="form-group">
-            <label>Estoque Mínimo de Alerta *</label>
+            <label>Estoque Mínimo de Alerta (por lote) *</label>
             <input type="number" id="item-min" min="0" required value="5">
           </div>
-          <div class="form-group full">
+          <div class="form-group">
             <label>Responsável pelo Cadastro *</label>
             <div class="input-with-btn">
               <select id="item-staff" required></select>
@@ -653,9 +702,31 @@
             </div>
           </div>
         </div>
+
+        <!-- PAINEL DE MÚLTIPLOS LOTES -->
+        <div class="batches-panel">
+          <div class="batches-header">
+            <h4>📦 Lotes &amp; Quantidades deste Medicamento</h4>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-camera btn-sm" onclick="fcStartCameraScanner('BATCH_ADD')">📷 Bipar Lote 2D</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="fcAddBatchRow()">+ Adicionar outro lote</button>
+            </div>
+          </div>
+          <div class="batch-row-labels">
+            <span>Número do Lote *</span>
+            <span>Validade *</span>
+            <span>Quantidade *</span>
+            <span></span>
+          </div>
+          <div id="batches-rows-container"></div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">
+            Dica: Você pode adicionar quantos lotes quiser para este mesmo EAN antes de salvar.
+          </div>
+        </div>
+
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="fcCloseModal('modal-item')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Salvar no Estoque</button>
+          <button type="submit" class="btn btn-primary" id="save-batches-btn">Salvar Lote(s) no Estoque</button>
         </div>
       </form>
     </div>
@@ -670,7 +741,19 @@
       </div>
       <form onsubmit="fcConfirmMove(event)">
         <input type="hidden" id="move-item-id">
-        <p id="move-item-desc" style="font-size:13.5px; margin-bottom:14px; color:#334155; background:#f1f5f9; padding:12px; border-radius:12px; line-height:1.45;"></p>
+        <div id="move-item-desc" style="font-size:13.5px; margin-bottom:14px; color:#334155; background:#f1f5f9; padding:12px; border-radius:12px; line-height:1.45;"></div>
+
+        <!-- Seletor rápido quando o EAN bipado tem múltiplos lotes cadastrados -->
+        <div id="move-multi-batch-box" style="display:none; margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--inscer-teal-dark); display:block; margin-bottom:5px;">
+            Este EAN possui múltiplos lotes — selecione qual lote movimentar (PVPS primeiro):
+          </label>
+          <div class="input-with-btn">
+            <select id="move-batch-selector" onchange="fcSwitchMoveBatch(this.value)" style="padding:9px 12px; border:1.5px solid var(--inscer-teal); border-radius:10px; font-size:13px; background:#ffffff;"></select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fcAddNewBatchForSameProduct()" title="Cadastrar novo lote para este mesmo medicamento">+ Novo Lote</button>
+          </div>
+        </div>
+
         <div class="form-grid">
           <div class="form-group">
             <label>Tipo de Operação *</label>
@@ -743,6 +826,7 @@
     let staffList = [];
     let scanMode = 'USB';
     let html5QrScanner = null;
+    let cameraContext = 'GLOBAL';
 
     function fcSetScanMode(mode) {
       scanMode = mode;
@@ -770,7 +854,7 @@
     function fcHandleScanAction() {
       const val = document.getElementById('barcode-input').value.trim();
       if (scanMode === '2D' && !val) {
-        fcStartCameraScanner();
+        fcStartCameraScanner('GLOBAL');
       } else {
         fcScan();
       }
@@ -780,12 +864,10 @@
       const clean = raw.replace(/\x1d/g, '|').replace(/[()]/g, '');
       const result = { ean: '', batch: '', expiry: '' };
 
-      // Tenta extrair GTIN (01) de 14 dígitos
       const gtinMatch = clean.match(/^01(\d{14})(.*)/);
       if (gtinMatch) {
         result.ean = gtinMatch[1].replace(/^0+/, '');
         let rest = gtinMatch[2];
-        // Validade (17) AAMMDD
         const expMatch = rest.match(/17(\d{6})/);
         if (expMatch) {
           const yy = expMatch[1].slice(0, 2);
@@ -794,7 +876,6 @@
           if (dd === '00') dd = '28';
           result.expiry = `20${yy}-${mm}-${dd}`;
         }
-        // Lote (10)
         const batchMatch = rest.match(/10([A-Za-z0-9\-]+)/);
         if (batchMatch) {
           result.batch = batchMatch[1].split('|')[0];
@@ -805,9 +886,14 @@
       return result;
     }
 
-    function fcStartCameraScanner() {
+    function fcStartCameraScanner(context = 'GLOBAL') {
+      cameraContext = context;
       const modal = document.getElementById('modal-scanner');
       const errBox = document.getElementById('camera-error');
+      const titleEl = document.getElementById('scanner-modal-title');
+      titleEl.textContent = context === 'BATCH_ADD'
+        ? 'Bipar Novo Lote 2D para este Medicamento'
+        : 'Leitor 2D / DataMatrix (Câmera)';
       errBox.style.display = 'none';
       modal.classList.add('open');
 
@@ -823,11 +909,21 @@
         { fps: 10, qrbox: { width: 240, height: 240 } },
         (decodedText) => {
           fcStopCameraScanner();
-          fcProcessScannedCode(decodedText);
+          if (cameraContext === 'BATCH_ADD') {
+            const parsed = fcParseGS1(decodedText);
+            fcAddBatchRow({
+              batch: parsed.batch || parsed.ean || decodedText,
+              expiry: parsed.expiry || '',
+              qty: 1
+            });
+            fcToast(`Lote ${parsed.batch || parsed.ean} adicionado à lista!`);
+          } else {
+            fcProcessScannedCode(decodedText);
+          }
         },
         () => {}
-      ).catch((err) => {
-        errBox.textContent = 'Não foi possível acessar a câmera. Verifique a permissão do navegador (HTTPS) ou use o campo manual.';
+      ).catch(() => {
+        errBox.textContent = 'Não foi possível acessar a câmera. Verifique a permissão do navegador (HTTPS) ou preencha manualmente.';
         errBox.style.display = 'block';
       });
     }
@@ -841,6 +937,39 @@
         }).catch(() => {
           html5QrScanner = null;
         });
+      }
+    }
+
+    /* Gerenciamento de Múltiplos Lotes no Cadastro */
+    function fcAddBatchRow(prefill = {}) {
+      const container = document.getElementById('batches-rows-container');
+      const row = document.createElement('div');
+      row.className = 'batch-row';
+      row.innerHTML = `
+        <input type="text" class="b-code" required placeholder="Lote (Ex: L2026A)" value="${prefill.batch || ''}">
+        <input type="date" class="b-expiry" required value="${prefill.expiry || ''}">
+        <input type="number" class="b-qty" min="1" required placeholder="Qtd" value="${prefill.qty || 10}">
+        <button type="button" class="btn-remove-row" onclick="fcRemoveBatchRow(this)" title="Remover este lote">&times;</button>
+      `;
+      container.appendChild(row);
+      fcUpdateSaveBatchesLabel();
+    }
+
+    function fcRemoveBatchRow(btn) {
+      const container = document.getElementById('batches-rows-container');
+      if (container.children.length <= 1) {
+        fcToast('Mantenha pelo menos 1 lote para cadastrar.');
+        return;
+      }
+      btn.closest('.batch-row').remove();
+      fcUpdateSaveBatchesLabel();
+    }
+
+    function fcUpdateSaveBatchesLabel() {
+      const count = document.getElementById('batches-rows-container').children.length;
+      const btn = document.getElementById('save-batches-btn');
+      if (btn) {
+        btn.textContent = count > 1 ? `Salvar ${count} Lotes no Estoque` : 'Salvar Lote no Estoque';
       }
     }
 
@@ -1203,16 +1332,22 @@
     function fcOpenNew(prefill = {}) {
       if (typeof prefill === 'string') prefill = { ean: prefill };
       fcPopulateStaffSelects();
-      document.getElementById('item-id').value = '';
       document.getElementById('item-ean').value = prefill.ean || '';
-      document.getElementById('item-name').value = '';
-      document.getElementById('item-dcb').value = '';
-      document.getElementById('item-form').value = 'Solução Injetável';
-      document.getElementById('item-dosage').value = '';
-      document.getElementById('item-batch').value = prefill.batch || '';
-      document.getElementById('item-expiry').value = prefill.expiry || '';
-      document.getElementById('item-qty').value = 10;
-      document.getElementById('item-min').value = 5;
+      document.getElementById('item-category').value = prefill.category || 'Medicamento';
+      document.getElementById('item-name').value = prefill.name || '';
+      document.getElementById('item-dcb').value = prefill.dcb || '';
+      document.getElementById('item-form').value = prefill.form || 'Solução Injetável';
+      document.getElementById('item-dosage').value = prefill.dosage || '';
+      document.getElementById('item-min').value = prefill.min || 5;
+
+      const container = document.getElementById('batches-rows-container');
+      container.innerHTML = '';
+      fcAddBatchRow({
+        batch: prefill.batch || '',
+        expiry: prefill.expiry || '',
+        qty: 10
+      });
+
       document.getElementById('modal-item').classList.add('open');
     }
 
@@ -1223,35 +1358,56 @@
     function fcSaveItem(e) {
       e.preventDefault();
       const staff = document.getElementById('item-staff').value;
-      const newItem = {
-        id: 'id_' + Date.now(),
-        ean: document.getElementById('item-ean').value.trim(),
-        category: document.getElementById('item-category').value,
-        name: document.getElementById('item-name').value.trim(),
-        dcb: document.getElementById('item-dcb').value.trim(),
-        form: document.getElementById('item-form').value,
-        dosage: document.getElementById('item-dosage').value.trim(),
-        batch: document.getElementById('item-batch').value.trim(),
-        expiry: document.getElementById('item-expiry').value,
-        qty: Number(document.getElementById('item-qty').value),
-        min: Number(document.getElementById('item-min').value),
-        staff
-      };
-      items.push(newItem);
-      moves.push({
-        date: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-        type: 'ENTRADA',
-        name: newItem.name,
-        dcb: newItem.dcb,
-        batch: newItem.batch,
-        qty: newItem.qty,
-        staff,
-        note: 'Cadastro inicial de lote'
+      const ean = document.getElementById('item-ean').value.trim();
+      const category = document.getElementById('item-category').value;
+      const name = document.getElementById('item-name').value.trim();
+      const dcb = document.getElementById('item-dcb').value.trim();
+      const form = document.getElementById('item-form').value;
+      const dosage = document.getElementById('item-dosage').value.trim();
+      const min = Number(document.getElementById('item-min').value);
+
+      const batchRows = [...document.querySelectorAll('#batches-rows-container .batch-row')];
+      const nowStr = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      let savedCount = 0;
+      batchRows.forEach((row, index) => {
+        const batch = row.querySelector('.b-code').value.trim();
+        const expiry = row.querySelector('.b-expiry').value;
+        const qty = Number(row.querySelector('.b-qty').value);
+        if (!batch || !expiry) return;
+
+        const newItem = {
+          id: `id_${Date.now()}_${index}`,
+          ean,
+          category,
+          name,
+          dcb,
+          form,
+          dosage,
+          batch,
+          expiry,
+          qty,
+          min,
+          staff
+        };
+        items.push(newItem);
+        moves.push({
+          date: nowStr,
+          type: 'ENTRADA',
+          name: newItem.name,
+          dcb: newItem.dcb,
+          batch: newItem.batch,
+          qty: newItem.qty,
+          staff,
+          note: batchRows.length > 1 ? `Cadastro inicial (${index + 1}/${batchRows.length} lotes)` : 'Cadastro inicial de lote'
+        });
+        savedCount++;
       });
+
       fcSave();
       fcCloseModal('modal-item');
       fcRender();
-      fcToast('Lote cadastrado com sucesso!');
+      fcToast(savedCount > 1 ? `${savedCount} lotes cadastrados com sucesso!` : 'Lote cadastrado com sucesso!');
     }
 
     function fcUpdateMoveTypeUI() {
@@ -1276,7 +1432,40 @@
       }
     }
 
-    function fcOpenMove(id, defaultType = 'SAIDA') {
+    function fcSwitchMoveBatch(newItemId) {
+      const it = items.find(x => x.id === newItemId);
+      if (!it) return;
+      document.getElementById('move-item-id').value = it.id;
+      const isExpired = fcDaysTo(it.expiry) < 0;
+      document.getElementById('move-type').value = isExpired ? 'VENCIDO' : 'SAIDA';
+      document.getElementById('move-item-desc').innerHTML = `
+        <strong>${it.name}</strong> <span style="color:#64748b;">(DCB: ${it.dcb || '-'})</span><br>
+        ${it.form || ''} • ${it.dosage || ''}<br>
+        Lote: <code>${it.batch}</code> • Validade: <strong>${fcFormatDate(it.expiry)}</strong> • Saldo atual: <strong>${it.qty} un</strong>
+      `;
+      fcUpdateMoveTypeUI();
+    }
+
+    function fcAddNewBatchForSameProduct() {
+      const currentId = document.getElementById('move-item-id').value;
+      const it = items.find(x => x.id === currentId);
+      fcCloseModal('modal-move');
+      if (it) {
+        fcOpenNew({
+          ean: it.ean,
+          category: it.category,
+          name: it.name,
+          dcb: it.dcb,
+          form: it.form,
+          dosage: it.dosage,
+          min: it.min
+        });
+      } else {
+        fcOpenNew();
+      }
+    }
+
+    function fcOpenMove(id, defaultType = 'SAIDA', relatedGroup = null) {
       const it = items.find(x => x.id === id);
       if (!it) return;
       fcPopulateStaffSelects();
@@ -1289,6 +1478,22 @@
       `;
       document.getElementById('move-qty').value = 1;
       document.getElementById('move-note').value = '';
+
+      const multiBox = document.getElementById('move-multi-batch-box');
+      const batchSel = document.getElementById('move-batch-selector');
+      const siblings = relatedGroup || (it.ean ? items.filter(x => x.ean === it.ean && x.qty > 0).sort((a, b) => new Date(a.expiry) - new Date(b.expiry)) : [it]);
+
+      if (siblings.length > 1) {
+        multiBox.style.display = 'block';
+        batchSel.innerHTML = siblings.map((s, idx) => `
+          <option value="${s.id}" ${s.id === id ? 'selected' : ''}>
+            ${idx === 0 ? '[1º PVPS] ' : ''}Lote ${s.batch} — Val: ${fcFormatDate(s.expiry)} (${s.qty} un)
+          </option>
+        `).join('');
+      } else {
+        multiBox.style.display = 'none';
+      }
+
       fcUpdateMoveTypeUI();
       document.getElementById('modal-move').classList.add('open');
     }
@@ -1365,11 +1570,11 @@
           ? `Atenção: Lote ${target.batch} está VENCIDO! Selecione baixa por vencimento.`
           : `PVPS: Lote ${target.batch} selecionado (vence em ${fcFormatDate(target.expiry)})`
         );
-        fcOpenMove(target.id, isExpired ? 'VENCIDO' : 'SAIDA');
+        fcOpenMove(target.id, isExpired ? 'VENCIDO' : 'SAIDA', matches);
       } else {
         fcToast(parsed.batch
-          ? `Código 2D lido (Lote ${parsed.batch}). Preencha o nome do item para cadastrar.`
-          : 'Código não localizado no saldo ativo. Abrindo cadastro...'
+          ? `Código 2D lido (Lote ${parsed.batch}). Adicione os lotes e quantidades abaixo.`
+          : 'Código não localizado. Cadastre um ou múltiplos lotes para este item.'
         );
         fcOpenNew(parsed);
       }
