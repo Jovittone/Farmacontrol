@@ -56,7 +56,7 @@
     .brand h1 { font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: -0.2px; line-height: 1.2; }
     .brand span { font-size: 12px; color: rgba(255, 255, 255, 0.88); display: block; margin-top: 2px; }
 
-    nav { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    nav { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent;
       border: none;
@@ -79,7 +79,7 @@
     .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: #86efac; margin-right: 6px; }
 
     /* Área Principal */
-   main {
+    main {
       width: 100%;
       flex: 1;
       background-color: #f8fafc;
@@ -100,11 +100,13 @@
       gap: 12px;
       margin-bottom: 24px;
       box-shadow: 0 4px 16px rgba(1, 160, 142, 0.08);
+      flex-wrap: wrap;
     }
     .scanner-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(1, 160, 142, 0.12); color: var(--inscer-teal); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
     .scanner-bar label { font-size: 13px; font-weight: 700; color: var(--inscer-teal-dark); white-space: nowrap; }
     .scanner-bar input {
       flex: 1;
+      min-width: 220px;
       border: 1.5px solid #cbd5e1;
       border-radius: 11px;
       padding: 9px 14px;
@@ -124,6 +126,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
     }
@@ -136,6 +139,18 @@
     .btn-outline { background: #ffffff; border: 1px solid #cbd5e1; color: var(--text-main); }
     .btn-outline:hover { background: #f1f5f9; }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-icon-plus {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: #01A08E;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-icon-plus:hover { background: #017a6c; }
 
     /* Views */
     .view-section { display: none; animation: fadeIn 0.2s ease; }
@@ -226,6 +241,8 @@
     td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tr:hover td { background-color: #f8fafc; }
 
+    .sub-cell { font-size: 11.5px; color: var(--text-muted); display: block; margin-top: 2px; }
+
     /* Badges PVPS */
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .badge-ok { background: rgba(3, 172, 132, 0.14); color: #017a6c; }
@@ -236,7 +253,8 @@
     /* Modais */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #ffffff; width: 100%; max-width: 520px; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .modal { background: #ffffff; width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .modal-sm { max-width: 420px; z-index: 1001; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
     .modal-header h3 { font-size: 17px; color: #0f172a; }
     .close-btn { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted); }
@@ -244,17 +262,19 @@
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: span 2; }
     .form-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .form-group input, .form-group select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; }
+    .form-group input, .form-group select { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; background: #ffffff; }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--inscer-teal); }
+    .input-with-btn { display: flex; gap: 8px; align-items: center; }
+    .input-with-btn select { flex: 1; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 
     /* Toast */
-    #toast-box { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
+    #toast-box { position: fixed; bottom: 20px; right: 20px; z-index: 1100; display: flex; flex-direction: column; gap: 8px; }
     .toast { background: #0f172a; color: white; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 500; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18); border-left: 4px solid var(--inscer-teal); }
 
-    @media (max-width: 820px) {
-      body { flex-direction: column; }
-      aside { width: 100%; min-width: 100%; }
-      main { max-width: 100%; }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
     }
   </style>
 </head>
@@ -278,7 +298,6 @@
     </nav>
     <div class="sidebar-footer">
       <div><span class="status-dot"></span>Offline Local</div>
-      <div id="js-status" style="margin-top:4px; opacity:0.85;">JS Ativo ✓</div>
     </div>
   </aside>
 
@@ -286,8 +305,8 @@
     <div class="scanner-bar">
       <div class="scanner-icon">🔫</div>
       <label for="barcode-input">Bipagem USB:</label>
-      <input type="text" id="barcode-input" placeholder="Clique e bipe o código de barras (EAN)..." autocomplete="off">
-      <button type="button" class="btn btn-primary" onclick="fcScan()">Bipar / Buscar</button>
+      <input type="text" id="barcode-input" placeholder="Clique e bipe o código de barras (EAN) ou lote..." autocomplete="off">
+      <button type="button" class="btn btn-primary" onclick="fcScan()">Bipar / Movimentar</button>
     </div>
 
     <!-- VIEW 1: DASHBOARD -->
@@ -295,7 +314,7 @@
       <div class="section-header">
         <div>
           <h2>Dashboard Farmacêutico</h2>
-          <p class="section-subtitle">Monitoramento PVPS, fluxo de dispensação e alertas de estoque.</p>
+          <p class="section-subtitle">Monitoramento PVPS, rastreabilidade DCB, fluxo de dispensação e alertas de estoque.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center;">
           <span id="today-badge" style="font-size:12px; color:#475569; background:#ffffff; padding:8px 14px; border-radius:12px; border:1px solid #e2e8f0; font-weight:600;"></span>
@@ -339,11 +358,11 @@
           <div class="card-box-header">
             <div>
               <div class="card-box-title">Fluxo de Movimentações</div>
-              <div class="card-box-sub">Entradas e saídas nos últimos 7 dias</div>
+              <div class="card-box-sub">Entradas e saídas/baixas nos últimos 7 dias</div>
             </div>
             <div class="flow-legend">
               <span><i class="legend-dot" style="background:#01A08E;"></i>Entradas</span>
-              <span><i class="legend-dot" style="background:#F5A057;"></i>Saídas</span>
+              <span><i class="legend-dot" style="background:#F5A057;"></i>Saídas / Baixas</span>
             </div>
           </div>
           <div class="flow-layout">
@@ -354,7 +373,7 @@
               </div>
               <div class="flow-metric-item">
                 <div class="num" id="metric-out-7d">0</div>
-                <div class="desc">Unidades Dispensadas</div>
+                <div class="desc">Unidades Baixadas</div>
               </div>
             </div>
             <div id="line-chart-container" style="flex:1; min-width:0;"></div>
@@ -386,7 +405,8 @@
           <table>
             <thead>
               <tr>
-                <th>Medicamento / Insumo</th>
+                <th>Medicamento (Referência / DCB)</th>
+                <th>Forma / Apresentação</th>
                 <th>Lote</th>
                 <th>Validade</th>
                 <th>Status</th>
@@ -405,14 +425,14 @@
       <div class="section-header">
         <div>
           <h2>Estoque Completo (PVPS)</h2>
-          <p class="section-subtitle">Gerencie lotes, entradas e dispensações individuais.</p>
+          <p class="section-subtitle">Gerencie lotes, entradas, dispensações e baixas por vencimento.</p>
         </div>
         <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Cadastrar Lote</button>
       </div>
 
       <div class="card-box">
         <div class="filter-row">
-          <input type="text" id="search-input" placeholder="Buscar por nome, lote ou EAN..." style="flex:1; min-width:220px;" oninput="fcRender()">
+          <input type="text" id="search-input" placeholder="Buscar por nome referência, DCB, lote ou EAN..." style="flex:1; min-width:220px;" oninput="fcRender()">
           <select id="filter-category" onchange="fcRender()">
             <option value="">Todas as Categorias</option>
             <option value="Medicamento">Medicamento</option>
@@ -432,11 +452,12 @@
             <thead>
               <tr>
                 <th>EAN</th>
-                <th>Produto</th>
-                <th>Categoria</th>
+                <th>Referência / DCB</th>
+                <th>Forma &amp; Posologia</th>
                 <th>Lote</th>
                 <th>Validade</th>
                 <th>Saldo / Mín.</th>
+                <th>Responsável</th>
                 <th>Status</th>
                 <th>Movimentar</th>
               </tr>
@@ -451,8 +472,8 @@
     <section id="view-movements" class="view-section">
       <div class="section-header">
         <div>
-          <h2>Histórico de Movimentações</h2>
-          <p class="section-subtitle">Rastreabilidade completa de entradas, dispensações e ajustes.</p>
+          <h2>Histórico de Movimentações &amp; Rastreabilidade</h2>
+          <p class="section-subtitle">Registro completo de entradas, dispensações clínicas e baixas por vencimento.</p>
         </div>
       </div>
       <div class="card-box">
@@ -462,9 +483,10 @@
               <tr>
                 <th>Data / Hora</th>
                 <th>Operação</th>
-                <th>Produto</th>
+                <th>Medicamento (Ref. / DCB)</th>
                 <th>Lote</th>
                 <th>Qtd</th>
+                <th>Responsável</th>
                 <th>Observação</th>
               </tr>
             </thead>
@@ -479,12 +501,12 @@
       <div class="section-header">
         <div>
           <h2>Backup &amp; Gestão de Dados</h2>
-          <p class="section-subtitle">Exporte planilhas CSV ou restaure o banco de dados local.</p>
+          <p class="section-subtitle">Exporte planilhas CSV ou restaure o banco de dados local e colaboradores.</p>
         </div>
       </div>
       <div class="card-box">
         <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px; line-height:1.5;">
-          Os dados são gravados localmente neste navegador. Exporte regularmente uma cópia de segurança em <strong>JSON</strong> ou gere a planilha em <strong>CSV</strong> para prestação de contas.
+          Os dados (lotes, movimentações e colaboradores cadastrados) são gravados localmente neste navegador. Exporte regularmente uma cópia de segurança em <strong>JSON</strong> ou gere a planilha em <strong>CSV</strong> para prestação de contas.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" onclick="fcExportJSON()">⬇️ Exportar Backup (.json)</button>
@@ -498,11 +520,11 @@
     </section>
   </main>
 
-  <!-- MODAL NOVO / EDITAR -->
+  <!-- MODAL NOVO / EDITAR MEDICAMENTO -->
   <div id="modal-item" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="modal-item-title">Cadastrar Novo Lote</h3>
+        <h3 id="modal-item-title">Cadastrar Novo Lote Farmacêutico</h3>
         <button type="button" class="close-btn" onclick="fcCloseModal('modal-item')">&times;</button>
       </div>
       <form onsubmit="fcSaveItem(event)">
@@ -510,10 +532,10 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Código de Barras (EAN)</label>
-            <input type="text" id="item-ean" placeholder="Ex: 7891234567890">
+            <input type="text" id="item-ean" placeholder="Ex: 7891106910421">
           </div>
           <div class="form-group">
-            <label>Categoria</label>
+            <label>Categoria *</label>
             <select id="item-category">
               <option value="Medicamento">Medicamento</option>
               <option value="Contraste / Diagnóstico">Contraste / Diagnóstico</option>
@@ -521,9 +543,41 @@
               <option value="Controlado">Controlado</option>
             </select>
           </div>
-          <div class="form-group full">
-            <label>Nome do Medicamento / Insumo *</label>
-            <input type="text" id="item-name" required placeholder="Ex: Gadovist 1,0 mmol/mL - Frasco 15mL">
+          <div class="form-group">
+            <label>Nome de Referência / Comercial *</label>
+            <input type="text" id="item-name" required placeholder="Ex: Gadovist / Tylenol">
+          </div>
+          <div class="form-group">
+            <label>Denominação Comum Brasileira (DCB) *</label>
+            <input type="text" id="item-dcb" required placeholder="Ex: Gadobutrol / Paracetamol">
+          </div>
+          <div class="form-group">
+            <label>Forma Farmacêutica (Hospitalar) *</label>
+            <select id="item-form" required>
+              <option value="Solução Injetável">Solução Injetável</option>
+              <option value="Pó Liófilo para Solução Injetável">Pó Liófilo para Solução Injetável</option>
+              <option value="Suspensão Injetável">Suspensão Injetável</option>
+              <option value="Solução para Infusão Parenteral">Solução para Infusão Parenteral</option>
+              <option value="Seringa Preenchida">Seringa Preenchida</option>
+              <option value="Comprimido">Comprimido</option>
+              <option value="Comprimido Revestido">Comprimido Revestido</option>
+              <option value="Comprimido Sublingual">Comprimido Sublingual</option>
+              <option value="Cápsula Dura / Mole">Cápsula Dura / Mole</option>
+              <option value="Solução Oral / Gotas">Solução Oral / Gotas</option>
+              <option value="Suspensão Oral">Suspensão Oral</option>
+              <option value="Xarope / Elixir">Xarope / Elixir</option>
+              <option value="Solução Oftálmica (Colírio)">Solução Oftálmica (Colírio)</option>
+              <option value="Solução Nasal / Otológica">Solução Nasal / Otológica</option>
+              <option value="Aerossol / Solução para Inalação">Aerossol / Solução para Inalação</option>
+              <option value="Creme / Pomada / Gel Dermatológico">Creme / Pomada / Gel Dermatológico</option>
+              <option value="Adesivo Transdérmico">Adesivo Transdérmico</option>
+              <option value="Supositório / Óvulo">Supositório / Óvulo</option>
+              <option value="Insumo / Dispositivo Médico">Insumo / Dispositivo Médico</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Posologia / Apresentação *</label>
+            <input type="text" id="item-dosage" required placeholder="Ex: 1,0 mmol/mL - Frasco 15mL">
           </div>
           <div class="form-group">
             <label>Lote *</label>
@@ -541,6 +595,13 @@
             <label>Estoque Mínimo de Alerta *</label>
             <input type="number" id="item-min" min="0" required value="5">
           </div>
+          <div class="form-group full">
+            <label>Responsável pelo Cadastro *</label>
+            <div class="input-with-btn">
+              <select id="item-staff" required></select>
+              <button type="button" class="btn btn-icon-plus" onclick="fcOpenStaffModal('item-staff')" title="Adicionar novo colaborador">+</button>
+            </div>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="fcCloseModal('modal-item')">Cancelar</button>
@@ -550,30 +611,71 @@
     </div>
   </div>
 
-  <!-- MODAL MOVIMENTAÇÃO -->
+  <!-- MODAL MOVIMENTAÇÃO / BIPAGEM -->
   <div id="modal-move" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="modal-move-title">Movimentar Estoque</h3>
+        <h3 id="modal-move-title">Movimentar Estoque (Bipagem / PVPS)</h3>
         <button type="button" class="close-btn" onclick="fcCloseModal('modal-move')">&times;</button>
       </div>
       <form onsubmit="fcConfirmMove(event)">
         <input type="hidden" id="move-item-id">
-        <input type="hidden" id="move-type">
-        <p id="move-item-desc" style="font-size:13.5px; margin-bottom:14px; color:#334155; background:#f1f5f9; padding:12px; border-radius:12px;"></p>
+        <p id="move-item-desc" style="font-size:13.5px; margin-bottom:14px; color:#334155; background:#f1f5f9; padding:12px; border-radius:12px; line-height:1.45;"></p>
         <div class="form-grid">
+          <div class="form-group">
+            <label>Tipo de Operação *</label>
+            <select id="move-type" onchange="fcUpdateMoveTypeUI()" required>
+              <option value="SAIDA">Dispensação / Saída Clínica</option>
+              <option value="ENTRADA">Entrada / Recebimento</option>
+              <option value="VENCIDO">Baixa por Vencimento / Descarte</option>
+            </select>
+          </div>
           <div class="form-group">
             <label>Quantidade *</label>
             <input type="number" id="move-qty" min="1" value="1" required>
           </div>
-          <div class="form-group">
-            <label>Motivo / Destino</label>
-            <input type="text" id="move-note" placeholder="Ex: Dispensação / Recebimento">
+          <div class="form-group full">
+            <label>Responsável pela Movimentação *</label>
+            <div class="input-with-btn">
+              <select id="move-staff" required></select>
+              <button type="button" class="btn btn-icon-plus" onclick="fcOpenStaffModal('move-staff')" title="Adicionar novo colaborador">+</button>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Motivo / Destino / Protocolo</label>
+            <input type="text" id="move-note" placeholder="Ex: Dispensação RM Manhã / Reposição / Descarte sanitário">
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="fcCloseModal('modal-move')">Cancelar</button>
-          <button type="submit" id="move-submit-btn" class="btn btn-primary">Confirmar</button>
+          <button type="submit" id="move-submit-btn" class="btn btn-primary">Confirmar Movimentação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MINI MODAL ADICIONAR COLABORADOR -->
+  <div id="modal-staff" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Adicionar Colaborador</h3>
+        <button type="button" class="close-btn" onclick="fcCloseModal('modal-staff')">&times;</button>
+      </div>
+      <form onsubmit="fcSaveStaff(event)">
+        <input type="hidden" id="staff-target-select">
+        <div class="form-grid" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label>Nome Completo *</label>
+            <input type="text" id="staff-name" required placeholder="Ex: João Vitor Fraga">
+          </div>
+          <div class="form-group">
+            <label>Função / Cargo *</label>
+            <input type="text" id="staff-role" required placeholder="Ex: Estagiário de Farmácia / Farmacêutica RT">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fcCloseModal('modal-staff')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Colaborador</button>
         </div>
       </form>
     </div>
@@ -582,19 +684,31 @@
   <div id="toast-box"></div>
 
   <script>
-    const DB_ITEMS = 'farmacontrol_inscer_items_v1';
-    const DB_MOVES = 'farmacontrol_inscer_moves_v1';
+    const DB_ITEMS = 'farmacontrol_inscer_items_v2';
+    const DB_MOVES = 'farmacontrol_inscer_moves_v2';
+    const DB_STAFF = 'farmacontrol_inscer_staff_v1';
 
     let items = [];
     let moves = [];
+    let staffList = [];
 
     function fcLoad() {
       try {
         items = JSON.parse(localStorage.getItem(DB_ITEMS) || '[]');
         moves = JSON.parse(localStorage.getItem(DB_MOVES) || '[]');
+        staffList = JSON.parse(localStorage.getItem(DB_STAFF) || '[]');
       } catch (e) {
         items = [];
         moves = [];
+        staffList = [];
+      }
+
+      if (!staffList.length) {
+        staffList = [
+          { id: 'st_1', name: 'João Vitor Fraga', role: 'Estagiário de Farmácia' },
+          { id: 'st_2', name: 'Thamiris', role: 'Farmacêutica RT' }
+        ];
+        fcSave();
       }
     }
 
@@ -602,7 +716,54 @@
       try {
         localStorage.setItem(DB_ITEMS, JSON.stringify(items));
         localStorage.setItem(DB_MOVES, JSON.stringify(moves));
+        localStorage.setItem(DB_STAFF, JSON.stringify(staffList));
       } catch (e) {}
+    }
+
+    function fcPopulateStaffSelects(selectedLabel = '') {
+      const selects = ['item-staff', 'move-staff'];
+      selects.forEach(selId => {
+        const el = document.getElementById(selId);
+        if (!el) return;
+        const currentVal = selectedLabel || el.value;
+        el.innerHTML = staffList.map(s => {
+          const label = `${s.name} (${s.role})`;
+          return `<option value="${label}">${label}</option>`;
+        }).join('');
+        if (currentVal && [...el.options].some(o => o.value === currentVal)) {
+          el.value = currentVal;
+        }
+      });
+    }
+
+    function fcOpenStaffModal(targetSelectId) {
+      document.getElementById('staff-target-select').value = targetSelectId;
+      document.getElementById('staff-name').value = '';
+      document.getElementById('staff-role').value = '';
+      document.getElementById('modal-staff').classList.add('open');
+      setTimeout(() => document.getElementById('staff-name').focus(), 50);
+    }
+
+    function fcSaveStaff(e) {
+      e.preventDefault();
+      const name = document.getElementById('staff-name').value.trim();
+      const role = document.getElementById('staff-role').value.trim();
+      if (!name || !role) return;
+
+      const newStaff = { id: 'st_' + Date.now(), name, role };
+      staffList.push(newStaff);
+      fcSave();
+
+      const label = `${name} (${role})`;
+      fcPopulateStaffSelects(label);
+
+      const targetId = document.getElementById('staff-target-select').value;
+      if (targetId && document.getElementById(targetId)) {
+        document.getElementById(targetId).value = label;
+      }
+
+      fcCloseModal('modal-staff');
+      fcToast(`Colaborador "${name}" adicionado!`);
     }
 
     function fcToast(msg) {
@@ -611,7 +772,7 @@
       el.className = 'toast';
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+      setTimeout(() => el.remove(), 3400);
     }
 
     function fcTab(tabName) {
@@ -645,8 +806,13 @@
       return `<span class="badge badge-ok">Regular (${days}d)</span>`;
     }
 
+    function fcOpBadge(type) {
+      if (type === 'ENTRADA') return `<span class="badge badge-ok">ENTRADA</span>`;
+      if (type === 'VENCIDO') return `<span class="badge badge-danger">BAIXA VENCIDO</span>`;
+      return `<span class="badge badge-warn">DISPENSAÇÃO</span>`;
+    }
+
     function fcRenderCharts() {
-      // 1. Gráfico de Linhas Suaves (Últimos 7 dias)
       const labels = [];
       const inData = [];
       const outData = [];
@@ -661,7 +827,7 @@
         moves.forEach(m => {
           if (m.date && m.date.startsWith(key)) {
             if (m.type === 'ENTRADA') dayIn += Number(m.qty);
-            if (m.type === 'SAIDA') dayOut += Number(m.qty);
+            if (m.type === 'SAIDA' || m.type === 'VENCIDO') dayOut += Number(m.qty);
           }
         });
         inData.push(dayIn);
@@ -729,7 +895,6 @@
         </svg>
       `;
 
-      // 2. Gráfico Donut (Saúde PVPS)
       let okCount = 0, warnCount = 0, expCount = 0, lowCount = 0;
       items.forEach(it => {
         const d = fcDaysTo(it.expiry);
@@ -796,16 +961,23 @@
 
       const dashBody = document.getElementById('dashboard-pvps-body');
       if (!sorted.length) {
-        dashBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:26px; color:#64748b;">Nenhum lote cadastrado. Clique em <strong>+ Novo Cadastro</strong> ou carregue dados de exemplo em Backup.</td></tr>`;
+        dashBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:26px; color:#64748b;">Nenhum lote cadastrado. Clique em <strong>+ Novo Cadastro</strong> ou carregue dados de exemplo em Backup.</td></tr>`;
       } else {
         dashBody.innerHTML = sorted.slice(0, 8).map((it, idx) => `
           <tr>
-            <td><strong>${it.name}</strong>${idx === 0 && it.qty > 0 ? '<span class="badge badge-pvps">1º PVPS</span>' : ''}</td>
+            <td>
+              <strong>${it.name}</strong>${idx === 0 && it.qty > 0 ? '<span class="badge badge-pvps">1º PVPS</span>' : ''}
+              <span class="sub-cell">DCB: ${it.dcb || '-'}</span>
+            </td>
+            <td>
+              ${it.form || '-'}
+              <span class="sub-cell">${it.dosage || '-'}</span>
+            </td>
             <td><code>${it.batch}</code></td>
             <td>${fcFormatDate(it.expiry)}</td>
             <td>${fcStatusBadge(it)}</td>
             <td><strong>${it.qty}</strong> un</td>
-            <td><button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''}>Dispensar</button></td>
+            <td><button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', '${fcDaysTo(it.expiry) < 0 ? 'VENCIDO' : 'SAIDA'}')" ${it.qty <= 0 ? 'disabled' : ''}>Movimentar</button></td>
           </tr>
         `).join('');
       }
@@ -815,7 +987,7 @@
       const st = document.getElementById('filter-status')?.value || '';
 
       const filtered = sorted.filter(it => {
-        const matchQ = it.name.toLowerCase().includes(q) || it.batch.toLowerCase().includes(q) || (it.ean || '').toLowerCase().includes(q);
+        const matchQ = it.name.toLowerCase().includes(q) || (it.dcb || '').toLowerCase().includes(q) || it.batch.toLowerCase().includes(q) || (it.ean || '').toLowerCase().includes(q);
         const matchCat = !cat || it.category === cat;
         const d = fcDaysTo(it.expiry);
         let matchSt = true;
@@ -827,20 +999,28 @@
 
       const invBody = document.getElementById('inventory-body');
       if (!filtered.length) {
-        invBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#64748b;">Nenhum item encontrado para este filtro.</td></tr>`;
+        invBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Nenhum item encontrado para este filtro.</td></tr>`;
       } else {
         invBody.innerHTML = filtered.map(it => `
           <tr>
             <td><code>${it.ean || '-'}</code></td>
-            <td><strong>${it.name}</strong></td>
-            <td>${it.category}</td>
+            <td>
+              <strong>${it.name}</strong>
+              <span class="sub-cell">DCB: ${it.dcb || '-'} • ${it.category}</span>
+            </td>
+            <td>
+              ${it.form || '-'}
+              <span class="sub-cell">${it.dosage || '-'}</span>
+            </td>
             <td><code>${it.batch}</code></td>
             <td>${fcFormatDate(it.expiry)}</td>
             <td><strong>${it.qty}</strong> / <span style="color:#64748b;">${it.min}</span></td>
+            <td><span style="font-size:12px;">${it.staff || '-'}</span></td>
             <td>${fcStatusBadge(it)}</td>
-            <td style="display:flex; gap:6px;">
+            <td style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="btn btn-success btn-sm" onclick="fcOpenMove('${it.id}', 'ENTRADA')" title="Entrada">+ Entrada</button>
-              <button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''} title="Saída">- Saída</button>
+              <button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''} title="Dispensar">- Saída</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="fcOpenMove('${it.id}', 'VENCIDO')" ${it.qty <= 0 ? 'disabled' : ''} title="Baixa por Vencimento">Vencido</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="fcDeleteItem('${it.id}')" title="Excluir">🗑️</button>
             </td>
           </tr>
@@ -849,15 +1029,19 @@
 
       const movBody = document.getElementById('movements-body');
       if (!moves.length) {
-        movBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Nenhuma movimentação registrada.</td></tr>`;
+        movBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Nenhuma movimentação registrada.</td></tr>`;
       } else {
         movBody.innerHTML = [...moves].reverse().map(m => `
           <tr>
             <td>${m.date}</td>
-            <td><span class="badge ${m.type === 'ENTRADA' ? 'badge-ok' : 'badge-warn'}">${m.type}</span></td>
-            <td><strong>${m.name}</strong></td>
+            <td>${fcOpBadge(m.type)}</td>
+            <td>
+              <strong>${m.name}</strong>
+              <span class="sub-cell">DCB: ${m.dcb || '-'}</span>
+            </td>
             <td><code>${m.batch}</code></td>
             <td><strong>${m.type === 'ENTRADA' ? '+' : '-'}${m.qty}</strong></td>
+            <td><span style="font-size:12px;">${m.staff || '-'}</span></td>
             <td>${m.note || '-'}</td>
           </tr>
         `).join('');
@@ -865,9 +1049,13 @@
     }
 
     function fcOpenNew(prefillEan = '') {
+      fcPopulateStaffSelects();
       document.getElementById('item-id').value = '';
       document.getElementById('item-ean').value = prefillEan;
       document.getElementById('item-name').value = '';
+      document.getElementById('item-dcb').value = '';
+      document.getElementById('item-form').value = 'Solução Injetável';
+      document.getElementById('item-dosage').value = '';
       document.getElementById('item-batch').value = '';
       document.getElementById('item-expiry').value = '';
       document.getElementById('item-qty').value = 10;
@@ -881,23 +1069,30 @@
 
     function fcSaveItem(e) {
       e.preventDefault();
+      const staff = document.getElementById('item-staff').value;
       const newItem = {
         id: 'id_' + Date.now(),
         ean: document.getElementById('item-ean').value.trim(),
         category: document.getElementById('item-category').value,
         name: document.getElementById('item-name').value.trim(),
+        dcb: document.getElementById('item-dcb').value.trim(),
+        form: document.getElementById('item-form').value,
+        dosage: document.getElementById('item-dosage').value.trim(),
         batch: document.getElementById('item-batch').value.trim(),
         expiry: document.getElementById('item-expiry').value,
         qty: Number(document.getElementById('item-qty').value),
-        min: Number(document.getElementById('item-min').value)
+        min: Number(document.getElementById('item-min').value),
+        staff
       };
       items.push(newItem);
       moves.push({
         date: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         type: 'ENTRADA',
         name: newItem.name,
+        dcb: newItem.dcb,
         batch: newItem.batch,
         qty: newItem.qty,
+        staff,
         note: 'Cadastro inicial de lote'
       });
       fcSave();
@@ -906,16 +1101,42 @@
       fcToast('Lote cadastrado com sucesso!');
     }
 
-    function fcOpenMove(id, type) {
+    function fcUpdateMoveTypeUI() {
+      const type = document.getElementById('move-type').value;
+      const id = document.getElementById('move-item-id').value;
+      const it = items.find(x => x.id === id);
+      const qtyInput = document.getElementById('move-qty');
+      const btn = document.getElementById('move-submit-btn');
+
+      if (type === 'ENTRADA') {
+        qtyInput.max = 99999;
+        btn.className = 'btn btn-success';
+        btn.textContent = 'Confirmar Entrada';
+      } else if (type === 'VENCIDO') {
+        qtyInput.max = it ? it.qty : 99999;
+        btn.className = 'btn btn-danger';
+        btn.textContent = 'Confirmar Baixa por Vencimento';
+      } else {
+        qtyInput.max = it ? it.qty : 99999;
+        btn.className = 'btn btn-primary';
+        btn.textContent = 'Confirmar Dispensação';
+      }
+    }
+
+    function fcOpenMove(id, defaultType = 'SAIDA') {
       const it = items.find(x => x.id === id);
       if (!it) return;
+      fcPopulateStaffSelects();
       document.getElementById('move-item-id').value = id;
-      document.getElementById('move-type').value = type;
-      document.getElementById('modal-move-title').textContent = type === 'ENTRADA' ? 'Registrar Entrada no Lote' : 'Dispensar / Baixar do Lote (PVPS)';
-      document.getElementById('move-item-desc').innerHTML = `<strong>${it.name}</strong><br>Lote: <code>${it.batch}</code> • Validade: ${fcFormatDate(it.expiry)} • Saldo atual: <strong>${it.qty} un</strong>`;
+      document.getElementById('move-type').value = defaultType;
+      document.getElementById('move-item-desc').innerHTML = `
+        <strong>${it.name}</strong> <span style="color:#64748b;">(DCB: ${it.dcb || '-'})</span><br>
+        ${it.form || ''} • ${it.dosage || ''}<br>
+        Lote: <code>${it.batch}</code> • Validade: <strong>${fcFormatDate(it.expiry)}</strong> • Saldo atual: <strong>${it.qty} un</strong>
+      `;
       document.getElementById('move-qty').value = 1;
-      document.getElementById('move-qty').max = type === 'SAIDA' ? it.qty : 99999;
       document.getElementById('move-note').value = '';
+      fcUpdateMoveTypeUI();
       document.getElementById('modal-move').classList.add('open');
     }
 
@@ -924,11 +1145,12 @@
       const id = document.getElementById('move-item-id').value;
       const type = document.getElementById('move-type').value;
       const qty = Number(document.getElementById('move-qty').value);
+      const staff = document.getElementById('move-staff').value;
       const note = document.getElementById('move-note').value.trim();
       const it = items.find(x => x.id === id);
       if (!it) return;
 
-      if (type === 'SAIDA') {
+      if (type === 'SAIDA' || type === 'VENCIDO') {
         if (qty > it.qty) {
           fcToast('Quantidade maior que o saldo disponível!');
           return;
@@ -938,19 +1160,27 @@
         it.qty += qty;
       }
 
+      const defaultNotes = {
+        ENTRADA: 'Reposição / Recebimento de lote',
+        SAIDA: 'Dispensação clínica (PVPS)',
+        VENCIDO: 'Baixa por vencimento / descarte'
+      };
+
       moves.push({
         date: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         type,
         name: it.name,
+        dcb: it.dcb,
         batch: it.batch,
         qty,
-        note: note || (type === 'ENTRADA' ? 'Reposição de estoque' : 'Dispensação clínica')
+        staff,
+        note: note || defaultNotes[type]
       });
 
       fcSave();
       fcCloseModal('modal-move');
       fcRender();
-      fcToast(`${type === 'ENTRADA' ? 'Entrada' : 'Saída'} de ${qty} un registrada!`);
+      fcToast(`${type === 'ENTRADA' ? 'Entrada' : type === 'VENCIDO' ? 'Baixa por vencimento' : 'Dispensação'} de ${qty} un registrada!`);
     }
 
     function fcDeleteItem(id) {
@@ -972,8 +1202,13 @@
         .sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
 
       if (matches.length > 0) {
-        fcToast(`PVPS: Lote ${matches[0].batch} selecionado (vence em ${fcFormatDate(matches[0].expiry)})`);
-        fcOpenMove(matches[0].id, 'SAIDA');
+        const target = matches[0];
+        const isExpired = fcDaysTo(target.expiry) < 0;
+        fcToast(isExpired
+          ? `Atenção: Lote ${target.batch} está VENCIDO! Selecione baixa por vencimento.`
+          : `PVPS: Lote ${target.batch} selecionado (vence em ${fcFormatDate(target.expiry)})`
+        );
+        fcOpenMove(target.id, isExpired ? 'VENCIDO' : 'SAIDA');
       } else {
         fcToast('Código não localizado no saldo ativo. Abrindo cadastro...');
         fcOpenNew(code);
@@ -994,15 +1229,15 @@
         return d.toISOString().split('T')[0];
       };
       items = [
-        { id: 'demo1', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2601A', expiry: addDays(28), qty: 14, min: 10 },
-        { id: 'demo2', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2604B', expiry: addDays(195), qty: 32, min: 10 },
-        { id: 'demo3', ean: '7896004712345', category: 'Medicamento', name: 'Cloreto de Sódio 0,9% 100mL Sistema Fechado', batch: 'SF9910', expiry: addDays(12), qty: 8, min: 15 },
-        { id: 'demo4', ean: '7898216360112', category: 'Material Médico', name: 'Escalpe / Cateter Intravenoso 22G', batch: 'CT2208', expiry: addDays(340), qty: 85, min: 30 }
+        { id: 'demo1', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', form: 'Solução Injetável', dosage: '1,0 mmol/mL - Frasco 15mL', batch: 'GV2601A', expiry: addDays(28), qty: 14, min: 10, staff: 'João Vitor Fraga (Estagiário de Farmácia)' },
+        { id: 'demo2', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', form: 'Solução Injetável', dosage: '1,0 mmol/mL - Frasco 15mL', batch: 'GV2604B', expiry: addDays(195), qty: 32, min: 10, staff: 'Thamiris (Farmacêutica RT)' },
+        { id: 'demo3', ean: '7896004712345', category: 'Medicamento', name: 'Soro Fisiológico', dcb: 'Cloreto de Sódio 0,9%', form: 'Solução para Infusão Parenteral', dosage: '9 mg/mL - Bolsa 100mL', batch: 'SF9910', expiry: addDays(-4), qty: 6, min: 15, staff: 'João Vitor Fraga (Estagiário de Farmácia)' },
+        { id: 'demo4', ean: '7898216360112', category: 'Material Médico', name: 'Cateter Intravenoso', dcb: 'Dispositivo de Acesso Venoso 22G', form: 'Insumo / Dispositivo Médico', dosage: 'Calibre 22G - Estéril', batch: 'CT2208', expiry: addDays(340), qty: 85, min: 30, staff: 'Thamiris (Farmacêutica RT)' }
       ];
       const todayStr = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
       moves = [
-        { date: `${todayStr} 09:15`, type: 'ENTRADA', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2604B', qty: 32, note: 'Recebimento fornecedor' },
-        { date: `${todayStr} 11:40`, type: 'SAIDA', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2601A', qty: 4, note: 'Agenda RM Manhã (PVPS)' }
+        { date: `${todayStr} 09:15`, type: 'ENTRADA', name: 'Gadovist', dcb: 'Gadobutrol', batch: 'GV2604B', qty: 32, staff: 'Thamiris (Farmacêutica RT)', note: 'Recebimento fornecedor' },
+        { date: `${todayStr} 11:40`, type: 'SAIDA', name: 'Gadovist', dcb: 'Gadobutrol', batch: 'GV2601A', qty: 4, staff: 'João Vitor Fraga (Estagiário de Farmácia)', note: 'Agenda RM Manhã (PVPS)' }
       ];
       fcSave();
       fcRender();
@@ -1010,7 +1245,7 @@
     }
 
     function fcExportJSON() {
-      const blob = new Blob([JSON.stringify({ items, moves }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ items, moves, staffList }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `farmacontrol_inscer_${new Date().toISOString().slice(0,10)}.json`;
@@ -1026,7 +1261,9 @@
           const data = JSON.parse(ev.target.result);
           if (Array.isArray(data.items)) items = data.items;
           if (Array.isArray(data.moves)) moves = data.moves;
+          if (Array.isArray(data.staffList)) staffList = data.staffList;
           fcSave();
+          fcPopulateStaffSelects();
           fcRender();
           fcToast('Backup restaurado com sucesso!');
         } catch (err) {
@@ -1037,8 +1274,20 @@
     }
 
     function fcExportCSV() {
-      const header = ['EAN', 'Produto', 'Categoria', 'Lote', 'Validade', 'Saldo', 'Minimo'];
-      const rows = items.map(it => [it.ean, `"${it.name}"`, `"${it.category}"`, it.batch, it.expiry, it.qty, it.min].join(';'));
+      const header = ['EAN', 'Nome Referencia', 'DCB', 'Forma Farmaceutica', 'Posologia/Apresentacao', 'Categoria', 'Lote', 'Validade', 'Saldo', 'Minimo', 'Responsavel Cadastro'];
+      const rows = items.map(it => [
+        it.ean,
+        `"${it.name}"`,
+        `"${it.dcb || ''}"`,
+        `"${it.form || ''}"`,
+        `"${it.dosage || ''}"`,
+        `"${it.category}"`,
+        it.batch,
+        it.expiry,
+        it.qty,
+        it.min,
+        `"${it.staff || ''}"`
+      ].join(';'));
       const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1058,6 +1307,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('today-badge').textContent = '📅 ' + new Date().toLocaleDateString('pt-BR');
       fcLoad();
+      fcPopulateStaffSelects();
       fcRender();
     });
   </script>
