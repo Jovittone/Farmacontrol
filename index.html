@@ -178,4 +178,1234 @@
 
     .table-wrapper { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background-color: #f4f8f7; color: var(--text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0
+    th { background-color: #f4f8f7; color: var(--text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; padding: 12px 14px; }
+    th:first-child { border-radius: 10px 0 0 10px; }
+    th:last-child { border-radius: 0 10px 10px 0; }
+    td { padding: 13px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; font-size: 13px; }
+    tr:hover td { background-color: #f9fcfb; }
+    tr.row-expired td { background-color: #fff6f6; }
+    tr.row-expiring-30 td { background-color: #fffaf3; }
+
+    .badge { display: inline-flex; align-items: center; justify-content: center; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-expired { background: #E52329; color: #ffffff; }
+    .badge-30 { background: #F5A057; color: #ffffff; }
+    .badge-60 { background: #FDC533; color: #4a3500; }
+    .badge-ok { background: #01A08E; color: #ffffff; }
+    .badge-low { background: #fff0e0; color: #c2590c; margin-top: 4px; }
+    .badge-ean { background: #e8f7f6; color: #017568; font-family: monospace; font-size: 11px; }
+
+    .med-name { font-weight: 700; font-size: 13.5px; color: var(--text-main); }
+    .med-dcb { font-size: 11.5px; color: var(--text-muted); }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 41, 38, 0.45); backdrop-filter: blur(3px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: white; border-radius: 20px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-size: 17px; font-weight: 700; }
+    .modal-close { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+    .modal-body { padding: 22px 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: span 2; }
+    label { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; gap: 10px; background: #fafcfc; }
+
+    .backup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .backup-box { border: 1px solid var(--border-soft); border-radius: 16px; padding: 20px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: var(--shadow-card); }
+    .backup-box h4 { font-size: 15px; margin-bottom: 4px; }
+    .backup-box p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--text-muted); font-size: 13px; }
+
+    @media (max-width: 1100px) {
+      .dash-middle-grid, .dash-bottom-grid { grid-template-columns: 1fr; }
+      .chart-split { grid-template-columns: 1fr; }
+      .mini-metrics-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 850px) {
+      body { flex-direction: column; padding: 10px; }
+      aside { width: 100%; border-radius: 16px; }
+      nav { flex-direction: row; overflow-x: auto; }
+      main { max-width: 100%; border-radius: 16px; padding: 18px; }
+      .filter-bar, .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="brand">
+      <div class="brand-icon" title="InsCer - Instituto do Cérebro PUCRS">
+        <svg viewBox="0 0 100 110" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 8 C31 8 20 22 21 38 C32 33 43 37 50 46 Z" fill="#FFEC8D"/>
+          <path d="M21 38 C15 47 16 61 23 70 C31 63 40 58 50 56 L50 46 C43 37 32 33 21 38 Z" fill="#F5A057"/>
+          <path d="M23 70 C24 88 35 101 50 102 L50 66 C40 68 31 63 23 70 Z" fill="#E5262B"/>
+          <path d="M21 38 C32 33 43 37 50 46 L50 56 C40 58 31 63 23 70 C19 60 18 48 21 38 Z" fill="#FDC533" opacity="0.88"/>
+          <path d="M23 70 C31 63 40 68 50 66 L50 56 C39 58 29 62 23 70 Z" fill="#E52329" opacity="0.9"/>
+          <path d="M50 8 C69 8 80 22 79 38 C68 33 57 37 50 46 Z" fill="#74C9E3"/>
+          <path d="M79 38 C85 47 84 61 77 70 C69 63 60 58 50 56 L50 46 C57 37 68 33 79 38 Z" fill="#35B6B4"/>
+          <path d="M77 70 C76 88 65 101 50 102 L50 66 C60 68 69 63 77 70 Z" fill="#03AC84"/>
+          <path d="M79 38 C68 33 57 37 50 46 L50 56 C60 58 69 63 77 70 C81 60 82 48 79 38 Z" fill="#01A08E" opacity="0.82"/>
+          <path d="M77 70 C69 63 60 68 50 66 L50 56 C61 58 71 62 77 70 Z" fill="#01A08E" opacity="0.92"/>
+          <path d="M50 18 C46 26 46 37 50 46 C54 37 54 26 50 18 Z" fill="#D1D782"/>
+          <path d="M50 46 C44 51 44 61 50 66 C56 61 56 51 50 46 Z" fill="#4EA388"/>
+        </svg>
+      </div>
+      <div>
+        <h1>FarmaControl</h1>
+        <span>CEPIC • InsCer</span>
+      </div>
+    </div>
+    <nav>
+      <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')">📊 Painel Geral</button>
+      <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')">💊 Estoque PVPS</button>
+      <button type="button" id="nav-movements" class="nav-btn" onclick="fcTab('movements')">📋 Auditoria</button>
+      <button type="button" id="nav-backup" class="nav-btn" onclick="fcTab('backup')">💾 Backup & Dados</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot" id="storage-dot"></span><span id="storage-mode-label">Offline Local</span></div>
+      <div style="margin-top: 4px; opacity: 0.8;" id="last-saved-label">Aguardando JS...</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="scanner-bar">
+      <div class="scanner-icon-circle">🔫</div>
+      <div class="scanner-label">Bipagem USB:</div>
+      <div class="scanner-input-wrap">
+        <input type="text" id="barcode-scanner-input" class="scanner-input" placeholder="Clique e bipe o código de barras (EAN)..." onkeydown="fcHandleScanKey(event)">
+        <button type="button" class="btn btn-primary" onclick="fcProcessBarcode()">Bipar / Buscar</button>
+      </div>
+    </div>
+
+    <section id="tab-dashboard" class="tab-content active">
+      <header class="page-header">
+        <div>
+          <h2>Dashboard Farmacêutico</h2>
+          <p>Monitoramento PVPS, fluxo de dispensação e alertas de estoque.</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-pill" id="today-date-pill">📅 Hoje</div>
+          <button type="button" class="btn btn-primary" onclick="fcOpenNew('')">+ Novo Cadastro</button>
+        </div>
+      </header>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-grad-1">
+          <div class="kpi-circle-icon">📦</div>
+          <div>
+            <div class="kpi-value" id="kpi-total-items">0</div>
+            <div class="kpi-title">Lotes Ativos</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-grad-2">
+          <div class="kpi-circle-icon">💊</div>
+          <div>
+            <div class="kpi-value" id="kpi-total-units">0</div>
+            <div class="kpi-title">Unidades Disponíveis</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-grad-3">
+          <div class="kpi-circle-icon">⏳</div>
+          <div>
+            <div class="kpi-value" id="kpi-expiring">0</div>
+            <div class="kpi-title">Atenção Validade</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-grad-4">
+          <div class="kpi-circle-icon">⚠️</div>
+          <div>
+            <div class="kpi-value" id="kpi-low-stock">0</div>
+            <div class="kpi-title">Abaixo do Mínimo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-middle-grid">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">Fluxo de Movimentações</div>
+              <div class="card-subtitle">Entradas e saídas nos últimos 7 dias</div>
+            </div>
+            <div style="display: flex; gap: 14px; font-size: 12px; font-weight: 600;">
+              <span style="display:flex;align-items:center;gap:5px;color:#01A08E;"><span style="width:8px;height:8px;border-radius:50%;background:#01A08E;"></span>Entradas</span>
+              <span style="display:flex;align-items:center;gap:5px;color:#F5A057;"><span style="width:8px;height:8px;border-radius:50%;background:#F5A057;"></span>Saídas</span>
+            </div>
+          </div>
+
+          <div class="chart-split">
+            <div>
+              <div class="big-stat-block">
+                <div class="big-stat-num" id="stat-total-in">0</div>
+                <div class="big-stat-lbl">Unidades Recebidas</div>
+              </div>
+              <div class="big-stat-block">
+                <div class="big-stat-num" id="stat-total-out">0</div>
+                <div class="big-stat-lbl">Unidades Dispensadas</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="fcTab('movements')">Ver Auditoria</button>
+            </div>
+            <div id="area-chart-container" style="width:100%; overflow:hidden;"></div>
+          </div>
+
+          <div class="mini-metrics-row">
+            <div class="mini-metric">
+              <div class="mini-dot-icon" style="background: linear-gradient(135deg, #01A08E, #03AC84);">✓</div>
+              <div>
+                <div class="mini-metric-lbl">Lotes Normais</div>
+                <div class="mini-metric-val" id="mini-ok-count">0</div>
+              </div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-dot-icon" style="background: linear-gradient(135deg, #35B6B4, #74C9E3);">🏷️</div>
+              <div>
+                <div class="mini-metric-lbl">Com EAN</div>
+                <div class="mini-metric-val" id="mini-ean-count">0</div>
+              </div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-dot-icon" style="background: linear-gradient(135deg, #FDC533, #F5A057);">⏰</div>
+              <div>
+                <div class="mini-metric-lbl">Vence &le; 60d</div>
+                <div class="mini-metric-val" id="mini-soon-count">0</div>
+              </div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-dot-icon" style="background: linear-gradient(135deg, #F5A057, #E5262B);">!</div>
+              <div>
+                <div class="mini-metric-lbl">Vencidos</div>
+                <div class="mini-metric-val" id="mini-exp-count">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">Saúde PVPS</div>
+              <div class="card-subtitle">Distribuição por validade</div>
+            </div>
+          </div>
+          <div class="donut-wrap" id="donut-chart-container"></div>
+          <div class="donut-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#01A08E;"></span>Normal</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#FDC533;"></span>Alerta (60d)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#E52329;"></span>Crítico/Vencido</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-bottom-grid">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">Atividades Recentes</div>
+              <div class="card-subtitle">Últimos registros no log</div>
+            </div>
+          </div>
+          <div class="activity-list" id="recent-activities-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">Prioridade de Atenção (PVPS & Reposição)</div>
+              <div class="card-subtitle">Itens com vencimento próximo ou saldo abaixo do mínimo</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fcTab('inventory')">Ver Todos</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicamento</th>
+                  <th>Lote</th>
+                  <th>Validade</th>
+                  <th>Saldo / Mín.</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-alerts-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-inventory" class="tab-content">
+      <header class="page-header">
+        <div>
+          <h2>Estoque Atual — Ordenação PVPS</h2>
+          <p>Primeiro que Vence, Primeiro que Sai (ordenado automaticamente pela data de validade).</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="fcOpenNew('')">+ Novo Medicamento / Lote</button>
+      </header>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="text" id="search-input" oninput="fcRenderInventory()" placeholder="Buscar por Nome Comercial, Princípio Ativo (DCB), Lote, Fabricante ou EAN...">
+          <select id="filter-status" onchange="fcRenderInventory()">
+            <option value="all">Todos os Status</option>
+            <option value="expired">🔴 Vencidos</option>
+            <option value="30">🟠 Vence em até 30 dias</option>
+            <option value="60">🟡 Vence em até 60 dias</option>
+            <option value="ok">🟢 Validade Normal (&gt; 60 dias)</option>
+            <option value="low">⚠️ Estoque Baixo (&lt; Mínimo)</option>
+          </select>
+          <button type="button" class="btn btn-outline" onclick="fcClearFilters()">Limpar Filtros</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicamento / DCB</th>
+                <th>Apresentação & Fabricante</th>
+                <th>Cód. Barras (EAN)</th>
+                <th>Lote</th>
+                <th>Validade (PVPS)</th>
+                <th>Saldo Atual</th>
+                <th>Movimentar / Editar</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-movements" class="tab-content">
+      <header class="page-header">
+        <div>
+          <h2>Log de Auditoria & Rastreabilidade</h2>
+          <p>Histórico cronológico de entradas, dispensações, perdas e descartes por lote.</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="fcExportMovCSV()">📥 Exportar Histórico (.CSV)</button>
+      </header>
+
+      <div class="card">
+        <div style="margin-bottom: 14px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <input type="text" id="search-log" oninput="fcRenderMovements()" placeholder="Filtrar auditoria por medicamento, lote, motivo ou responsável..." style="flex:1; min-width:220px;">
+          <select id="filter-log-type" onchange="fcRenderMovements()" style="max-width: 220px;">
+            <option value="all">Todos os Tipos</option>
+            <option value="ENTRADA">Entradas (+)</option>
+            <option value="SAIDA">Saídas (-)</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Tipo</th>
+                <th>Medicamento (DCB)</th>
+                <th>Lote</th>
+                <th>Qtd.</th>
+                <th>Motivo</th>
+                <th>Responsável</th>
+              </tr>
+            </thead>
+            <tbody id="movements-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-backup" class="tab-content">
+      <header class="page-header">
+        <div>
+          <h2>Backup, Exportação e Dados</h2>
+          <p>Gerencie cópias de segurança locais e exporte planilhas compatíveis com Excel.</p>
+        </div>
+      </header>
+
+      <div class="backup-grid">
+        <div class="backup-box">
+          <div>
+            <h4>📤 Exportar Backup Completo (.JSON)</h4>
+            <p>Gera um arquivo com todo o cadastro de medicamentos, códigos EAN, lotes e histórico de auditoria.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="fcExportJSON()">Baixar Backup (.JSON)</button>
+        </div>
+
+        <div class="backup-box">
+          <div>
+            <h4>📥 Restaurar Backup (.JSON)</h4>
+            <p>Recupera os dados a partir de um arquivo .JSON salvo anteriormente.</p>
+          </div>
+          <div>
+            <input type="file" id="restore-file-input" accept=".json" style="display: none;" onchange="fcImportJSON(event)">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('restore-file-input').click()">Selecionar Arquivo .JSON</button>
+          </div>
+        </div>
+
+        <div class="backup-box">
+          <div>
+            <h4>📊 Exportar Inventário (.CSV)</h4>
+            <p>Exporta a posição atual do estoque ordenado por PVPS para abertura direta no Excel.</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="fcExportInvCSV()">Exportar Planilha (.CSV)</button>
+        </div>
+
+        <div class="backup-box">
+          <div>
+            <h4>🧪 Dados de Exemplo & Reset</h4>
+            <p>Carregue 5 medicamentos de teste (com códigos EAN) ou limpe todos os registros do navegador.</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" onclick="fcLoadSample()">Carregar Exemplo</button>
+            <button type="button" class="btn btn-danger" onclick="fcClearAll()">Limpar Tudo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="med-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="med-modal-title">Cadastrar Novo Medicamento / Lote</h3>
+        <button type="button" class="modal-close" onclick="fcCloseModal('med-modal')">&times;</button>
+      </div>
+      <form id="med-form" onsubmit="fcSaveMed(event)">
+        <div class="modal-body">
+          <input type="hidden" id="med-id">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="med-barcode">Código de Barras (EAN / GTIN) — Bipe aqui para autocompletar se já existir</label>
+              <input type="text" id="med-barcode" placeholder="Ex.: 7891058001234" onkeydown="fcHandleModalBarcodeKey(event)" onblur="fcAutofillByBarcode()">
+            </div>
+            <div class="form-group">
+              <label for="med-commercial">Nome Comercial *</label>
+              <input type="text" id="med-commercial" required placeholder="Ex.: Tylenol / Genérico">
+            </div>
+            <div class="form-group">
+              <label for="med-dcb">Princípio Ativo (DCB) *</label>
+              <input type="text" id="med-dcb" required placeholder="Ex.: Paracetamol">
+            </div>
+            <div class="form-group">
+              <label for="med-presentation">Apresentação / Concentração *</label>
+              <input type="text" id="med-presentation" required placeholder="Ex.: Comprimido 750 mg">
+            </div>
+            <div class="form-group">
+              <label for="med-manufacturer">Fabricante / Laboratório *</label>
+              <input type="text" id="med-manufacturer" required placeholder="Ex.: EMS / Medley">
+            </div>
+            <div class="form-group">
+              <label for="med-batch">Número do Lote *</label>
+              <input type="text" id="med-batch" required placeholder="Ex.: L2409A" style="text-transform: uppercase;">
+            </div>
+            <div class="form-group">
+              <label for="med-expiry">Data de Validade *</label>
+              <input type="date" id="med-expiry" required>
+            </div>
+            <div class="form-group">
+              <label for="med-qty">Quantidade Atual (Unid.) *</label>
+              <input type="number" id="med-qty" min="0" required placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="med-min-qty">Estoque Mínimo (Alerta se menor) *</label>
+              <input type="number" id="med-min-qty" min="0" required placeholder="2">
+            </div>
+            <div class="form-group full" id="initial-operator-group">
+              <label for="med-operator">Responsável pelo Cadastro Inicial *</label>
+              <input type="text" id="med-operator" placeholder="Nome ou iniciais do farmacêutico/operador">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fcCloseModal('med-modal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mov-modal">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="mov-modal-title">Registrar Movimentação</h3>
+        <button type="button" class="modal-close" onclick="fcCloseModal('mov-modal')">&times;</button>
+      </div>
+      <form id="mov-form" onsubmit="fcSaveMov(event)">
+        <div class="modal-body">
+          <input type="hidden" id="mov-med-id">
+          <input type="hidden" id="mov-type">
+          <div style="background: #f2f8f7; padding: 14px; border-radius: 12px; border: 1px solid #d5ebe7; margin-bottom: 16px;">
+            <div style="font-weight: 700; font-size: 14px; color: #017a6c;" id="mov-med-info">Medicamento</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;" id="mov-batch-info">Lote | Saldo atual: 0</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="mov-qty">Quantidade *</label>
+              <input type="number" id="mov-qty" min="1" required placeholder="Ex.: 1">
+            </div>
+            <div class="form-group">
+              <label for="mov-reason">Motivo *</label>
+              <select id="mov-reason" required></select>
+            </div>
+            <div class="form-group full">
+              <label for="mov-operator">Responsável (Nome ou Iniciais) *</label>
+              <input type="text" id="mov-operator" required placeholder="Ex.: JVF / Farm. Resp.">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fcCloseModal('mov-modal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="mov-submit-btn">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var FC_KEY_MEDS = 'farmacontrol_meds_v3';
+    var FC_KEY_LOGS = 'farmacontrol_logs_v3';
+    var fcMeds = [];
+    var fcLogs = [];
+    var fcHasStorage = true;
+
+    function fcInit() {
+      var datePill = document.getElementById('today-date-pill');
+      if (datePill) {
+        datePill.textContent = '📅 ' + new Date().toLocaleDateString('pt-BR');
+      }
+      try {
+        window.localStorage.setItem('__fc_probe__', '1');
+        window.localStorage.removeItem('__fc_probe__');
+        var rawM = window.localStorage.getItem(FC_KEY_MEDS);
+        var rawL = window.localStorage.getItem(FC_KEY_LOGS);
+        fcMeds = rawM ? JSON.parse(rawM) : [];
+        fcLogs = rawL ? JSON.parse(rawL) : [];
+        document.getElementById('last-saved-label').textContent = 'JS Ativo ✓';
+      } catch (err) {
+        fcHasStorage = false;
+        document.getElementById('storage-dot').style.backgroundColor = '#F5A057';
+        document.getElementById('storage-mode-label').textContent = 'Modo Memória';
+        document.getElementById('last-saved-label').textContent = 'JS Ativo ✓';
+      }
+      fcRefresh();
+      var scanInput = document.getElementById('barcode-scanner-input');
+      if (scanInput) scanInput.focus();
+    }
+
+    function fcPersist() {
+      if (!fcHasStorage) return;
+      try {
+        window.localStorage.setItem(FC_KEY_MEDS, JSON.stringify(fcMeds));
+        window.localStorage.setItem(FC_KEY_LOGS, JSON.stringify(fcLogs));
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('last-saved-label').textContent = 'Salvo às ' + hh + ':' + mm;
+      } catch (e) {}
+    }
+
+    function fcTab(tabName) {
+      var tabs = document.querySelectorAll('.tab-content');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+      }
+      var btns = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove('active');
+      }
+      var target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.add('active');
+      var activeBtn = document.getElementById('nav-' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+      fcRefresh();
+    }
+
+    function fcCloseModal(modalId) {
+      var el = document.getElementById(modalId);
+      if (el) el.classList.remove('open');
+    }
+
+    function fcEsc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fcDateBR(str) {
+      if (!str) return '-';
+      var p = str.split('-');
+      return p.length === 3 ? (p[2] + '/' + p[1] + '/' + p[0]) : str;
+    }
+
+    function fcExpStatus(expiryStr) {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var p = expiryStr.split('-');
+      var exp = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      exp.setHours(0, 0, 0, 0);
+      var diff = Math.ceil((exp.getTime() - today.getTime()) / 86400000);
+      if (diff < 0) return { code: 'expired', label: 'Vencido (' + Math.abs(diff) + 'd)', cls: 'badge-expired' };
+      if (diff <= 30) return { code: '30', label: diff === 0 ? 'Vence HOJE' : 'Vence ' + diff + 'd', cls: 'badge-30' };
+      if (diff <= 60) return { code: '60', label: 'Vence ' + diff + 'd', cls: 'badge-60' };
+      return { code: 'ok', label: 'Normal (' + diff + 'd)', cls: 'badge-ok' };
+    }
+
+    function fcSortedMeds() {
+      return fcMeds.slice().sort(function(a, b) {
+        return new Date(a.expiry) - new Date(b.expiry);
+      });
+    }
+
+    function fcHandleScanKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fcProcessBarcode();
+      }
+    }
+
+    function fcProcessBarcode() {
+      var input = document.getElementById('barcode-scanner-input');
+      var code = (input.value || '').trim();
+      if (!code) {
+        input.focus();
+        return;
+      }
+      input.value = '';
+
+      var sorted = fcSortedMeds();
+      var matches = [];
+      for (var i = 0; i < sorted.length; i++) {
+        if ((sorted[i].barcode || '').trim() === code) {
+          matches.push(sorted[i]);
+        }
+      }
+
+      if (matches.length === 0) {
+        fcOpenNew(code);
+        return;
+      }
+
+      var targetMed = null;
+      for (var j = 0; j < matches.length; j++) {
+        if (Number(matches[j].qty) > 0) {
+          targetMed = matches[j];
+          break;
+        }
+      }
+      if (!targetMed) targetMed = matches[0];
+
+      if (Number(targetMed.qty) > 0) {
+        fcOpenMov(targetMed.id, 'SAIDA');
+        setTimeout(function() {
+          var qEl = document.getElementById('mov-qty');
+          if (qEl) { qEl.value = 1; qEl.focus(); qEl.select(); }
+        }, 50);
+      } else {
+        fcOpenMov(targetMed.id, 'ENTRADA');
+        setTimeout(function() {
+          var qEl = document.getElementById('mov-qty');
+          if (qEl) qEl.focus();
+        }, 50);
+      }
+    }
+
+    function fcHandleModalBarcodeKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fcAutofillByBarcode();
+        document.getElementById('med-batch').focus();
+      }
+    }
+
+    function fcAutofillByBarcode() {
+      var id = document.getElementById('med-id').value;
+      if (id) return;
+      var code = (document.getElementById('med-barcode').value || '').trim();
+      if (!code) return;
+      for (var i = 0; i < fcMeds.length; i++) {
+        if ((fcMeds[i].barcode || '').trim() === code) {
+          var ref = fcMeds[i];
+          if (!document.getElementById('med-commercial').value) document.getElementById('med-commercial').value = ref.commercial;
+          if (!document.getElementById('med-dcb').value) document.getElementById('med-dcb').value = ref.dcb;
+          if (!document.getElementById('med-presentation').value) document.getElementById('med-presentation').value = ref.presentation;
+          if (!document.getElementById('med-manufacturer').value) document.getElementById('med-manufacturer').value = ref.manufacturer;
+          if (!document.getElementById('med-min-qty').value) document.getElementById('med-min-qty').value = ref.minQty;
+          break;
+        }
+      }
+    }
+
+    function fcRefresh() {
+      try {
+        fcRenderDashboard();
+        fcRenderInventory();
+        fcRenderMovements();
+      } catch (e) {}
+    }
+
+    function fcRenderCharts(okCount, warnCount, critCount) {
+      var totalIn = 0;
+      var totalOut = 0;
+      var daysLabels = [];
+      var daysKeys = [];
+      var inSeries = [0, 0, 0, 0, 0, 0, 0];
+      var outSeries = [0, 0, 0, 0, 0, 0, 0];
+
+      for (var d = 6; d >= 0; d--) {
+        var dt = new Date();
+        dt.setDate(dt.getDate() - d);
+        var dd = String(dt.getDate()).padStart(2, '0');
+        var mm = String(dt.getMonth() + 1).padStart(2, '0');
+        var yyyy = dt.getFullYear();
+        daysLabels.push(dd + '/' + mm);
+        daysKeys.push(dd + '/' + mm + '/' + yyyy);
+      }
+
+      for (var i = 0; i < fcLogs.length; i++) {
+        var lg = fcLogs[i];
+        var q = Number(lg.qty) || 0;
+        if (lg.type === 'ENTRADA') totalIn += q;
+        if (lg.type === 'SAIDA') totalOut += q;
+        var datePart = (lg.timestamp || '').split(' ')[0];
+        var idx = daysKeys.indexOf(datePart);
+        if (idx !== -1) {
+          if (lg.type === 'ENTRADA') inSeries[idx] += q;
+          if (lg.type === 'SAIDA') outSeries[idx] += q;
+        }
+      }
+
+      document.getElementById('stat-total-in').textContent = totalIn;
+      document.getElementById('stat-total-out').textContent = totalOut;
+
+      var maxVal = 5;
+      for (var m = 0; m < 7; m++) {
+        if (inSeries[m] > maxVal) maxVal = inSeries[m];
+        if (outSeries[m] > maxVal) maxVal = outSeries[m];
+      }
+
+      var w = 380;
+      var h = 155;
+      var padL = 28;
+      var padR = 14;
+      var padT = 14;
+      var padB = 26;
+      var plotW = w - padL - padR;
+      var plotH = h - padT - padB;
+
+      function buildCoords(arr) {
+        var pts = [];
+        for (var k = 0; k < arr.length; k++) {
+          var x = padL + (k * (plotW / 6));
+          var y = padT + plotH - ((arr[k] / maxVal) * plotH);
+          pts.push({ x: x, y: y });
+        }
+        return pts;
+      }
+
+      function smoothPath(pts) {
+        if (pts.length === 0) return '';
+        var path = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        for (var k = 0; k < pts.length - 1; k++) {
+          var cx = (pts[k].x + pts[k + 1].x) / 2;
+          path += ' C ' + cx.toFixed(1) + ' ' + pts[k].y.toFixed(1) + ', ' + cx.toFixed(1) + ' ' + pts[k + 1].y.toFixed(1) + ', ' + pts[k + 1].x.toFixed(1) + ' ' + pts[k + 1].y.toFixed(1);
+        }
+        return path;
+      }
+
+      var inPts = buildCoords(inSeries);
+      var outPts = buildCoords(outSeries);
+      var inLine = smoothPath(inPts);
+      var outLine = smoothPath(outPts);
+      var baseLineY = (padT + plotH).toFixed(1);
+      var inArea = inLine + ' L ' + inPts[6].x.toFixed(1) + ' ' + baseLineY + ' L ' + inPts[0].x.toFixed(1) + ' ' + baseLineY + ' Z';
+      var outArea = outLine + ' L ' + outPts[6].x.toFixed(1) + ' ' + baseLineY + ' L ' + outPts[0].x.toFixed(1) + ' ' + baseLineY + ' Z';
+
+      var gridSvg = '';
+      for (var g = 0; g <= 3; g++) {
+        var gy = padT + (g * (plotH / 3));
+        var gVal = Math.round(maxVal - (g * (maxVal / 3)));
+        gridSvg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#edf3f2" stroke-width="1"/>';
+        gridSvg += '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" fill="#94a3b8" font-size="9.5">' + gVal + '</text>';
+      }
+      for (var lx = 0; lx < 7; lx++) {
+        var labelX = padL + (lx * (plotW / 6));
+        gridSvg += '<text x="' + labelX.toFixed(1) + '" y="' + (h - 6) + '" text-anchor="middle" fill="#94a3b8" font-size="9.5">' + daysLabels[lx] + '</text>';
+      }
+
+      var areaSvg = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto; display:block;">' +
+        '<defs>' +
+          '<linearGradient id="gradIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#01A08E" stop-opacity="0.32"/><stop offset="100%" stop-color="#01A08E" stop-opacity="0.01"/></linearGradient>' +
+          '<linearGradient id="gradOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5A057" stop-opacity="0.32"/><stop offset="100%" stop-color="#F5A057" stop-opacity="0.01"/></linearGradient>' +
+        '</defs>' +
+        gridSvg +
+        '<path d="' + outArea + '" fill="url(#gradOut)"/>' +
+        '<path d="' + inArea + '" fill="url(#gradIn)"/>' +
+        '<path d="' + outLine + '" fill="none" stroke="#F5A057" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="' + inLine + '" fill="none" stroke="#01A08E" stroke-width="2.5" stroke-linecap="round"/>' +
+        '</svg>';
+      document.getElementById('area-chart-container').innerHTML = areaSvg;
+
+      var totalLots = okCount + warnCount + critCount;
+      var healthPct = totalLots > 0 ? Math.round((okCount / totalLots) * 100) : 100;
+      var r = 56;
+      var circ = 2 * Math.PI * r;
+      var okLen = totalLots > 0 ? (okCount / totalLots) * circ : circ;
+      var warnLen = totalLots > 0 ? (warnCount / totalLots) * circ : 0;
+      var critLen = totalLots > 0 ? (critCount / totalLots) * circ : 0;
+
+      var donutSvg = '<svg viewBox="0 0 150 150" width="150" height="150">' +
+        '<circle cx="75" cy="75" r="' + r + '" fill="none" stroke="#eef4f3" stroke-width="16"/>' +
+        '<circle cx="75" cy="75" r="' + r + '" fill="none" stroke="#01A08E" stroke-width="16" stroke-dasharray="' + okLen.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 75 75)" stroke-linecap="round"/>' +
+        '<circle cx="75" cy="75" r="' + r + '" fill="none" stroke="#FDC533" stroke-width="16" stroke-dasharray="' + warnLen.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-dashoffset="' + (-okLen).toFixed(1) + '" transform="rotate(-90 75 75)"/>' +
+        '<circle cx="75" cy="75" r="' + r + '" fill="none" stroke="#E52329" stroke-width="16" stroke-dasharray="' + critLen.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-dashoffset="' + (-(okLen + warnLen)).toFixed(1) + '" transform="rotate(-90 75 75)"/>' +
+        '<text x="75" y="73" text-anchor="middle" fill="#1e293b" font-size="22" font-weight="800">' + healthPct + '%</text>' +
+        '<text x="75" y="90" text-anchor="middle" fill="#7c8b99" font-size="10.5" font-weight="600">Regulares</text>' +
+        '</svg>';
+      document.getElementById('donut-chart-container').innerHTML = donutSvg;
+    }
+
+    function fcRenderDashboard() {
+      var sorted = fcSortedMeds();
+      var totalUnits = 0;
+      var expCount = 0;
+      var lowCount = 0;
+      var okCount = 0;
+      var warnCount = 0;
+      var critCount = 0;
+      var eanCount = 0;
+      var alerts = [];
+
+      for (var i = 0; i < sorted.length; i++) {
+        var m = sorted[i];
+        totalUnits += Number(m.qty);
+        if ((m.barcode || '').trim()) eanCount++;
+        var st = fcExpStatus(m.expiry);
+        var isLow = Number(m.qty) < Number(m.minQty);
+
+        if (st.code === 'ok') {
+          okCount++;
+        } else if (st.code === '60') {
+          warnCount++;
+          expCount++;
+        } else {
+          critCount++;
+          expCount++;
+        }
+
+        if (isLow) lowCount++;
+        if (st.code !== 'ok' || isLow) {
+          alerts.push({ m: m, st: st, isLow: isLow });
+        }
+      }
+
+      document.getElementById('kpi-total-items').textContent = sorted.length;
+      document.getElementById('kpi-total-units').textContent = totalUnits;
+      document.getElementById('kpi-expiring').textContent = expCount;
+      document.getElementById('kpi-low-stock').textContent = lowCount;
+
+      document.getElementById('mini-ok-count').textContent = okCount;
+      document.getElementById('mini-ean-count').textContent = eanCount;
+      document.getElementById('mini-soon-count').textContent = warnCount;
+      document.getElementById('mini-exp-count').textContent = critCount;
+
+      fcRenderCharts(okCount, warnCount, critCount);
+
+      var actList = document.getElementById('recent-activities-list');
+      if (fcLogs.length === 0) {
+        actList.innerHTML = '<div class="empty-state">Nenhuma movimentação recente.</div>';
+      } else {
+        var actHtml = '';
+        var limit = Math.min(fcLogs.length, 4);
+        for (var a = 0; a < limit; a++) {
+          var lg = fcLogs[a];
+          var isIn = lg.type === 'ENTRADA';
+          var timeShort = (lg.timestamp || '').split(' ')[1] ? (lg.timestamp || '').split(' ')[1].slice(0, 5) : (lg.timestamp || '');
+          var bgCircle = isIn ? 'linear-gradient(135deg, #01A08E, #03AC84)' : 'linear-gradient(135deg, #F5A057, #E5262B)';
+          actHtml += '<div class="activity-item">' +
+            '<div class="activity-time">' + fcEsc(timeShort) + '</div>' +
+            '<div class="activity-icon" style="background:' + bgCircle + ';">' + (isIn ? '▲' : '▼') + '</div>' +
+            '<div style="min-width:0;">' +
+              '<div class="activity-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (isIn ? 'Entrada +' : 'Saída -') + lg.qty + ' • ' + fcEsc(lg.reason) + '</div>' +
+              '<div class="activity-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + fcEsc(lg.medName) + ' (' + fcEsc(lg.operator) + ')</div>' +
+            '</div>' +
+          '</div>';
+        }
+        actList.innerHTML = actHtml;
+      }
+
+      var tbody = document.getElementById('dashboard-alerts-body');
+      if (alerts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">✅ Tudo certo! Nenhum alerta crítico no momento.</td></tr>';
+        return;
+      }
+
+      var html = '';
+      for (var k = 0; k < alerts.length; k++) {
+        var item = alerts[k];
+        var rowCls = item.st.code === 'expired' ? 'row-expired' : (item.st.code === '30' ? 'row-expiring-30' : '');
+        html += '<tr class="' + rowCls + '">' +
+          '<td><div class="med-name">' + fcEsc(item.m.commercial) + '</div><div class="med-dcb">' + fcEsc(item.m.dcb) + '</div></td>' +
+          '<td><strong>' + fcEsc(item.m.batch) + '</strong></td>' +
+          '<td>' + fcDateBR(item.m.expiry) + '</td>' +
+          '<td><strong>' + item.m.qty + '</strong> / ' + item.m.minQty + (item.isLow ? '<br><span class="badge badge-low">Repor</span>' : '') + '</td>' +
+          '<td><span class="badge ' + item.st.cls + '">' + item.st.label + '</span></td>' +
+          '<td><button type="button" class="btn btn-sm btn-out" onclick="fcOpenMov(\'' + item.m.id + '\', \'SAIDA\')">- Saída</button> <button type="button" class="btn btn-sm btn-in" onclick="fcOpenMov(\'' + item.m.id + '\', \'ENTRADA\')">+ Entrada</button></td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    function fcRenderInventory() {
+      var search = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      var statusF = document.getElementById('filter-status').value;
+      var sorted = fcSortedMeds();
+      var rows = [];
+
+      for (var i = 0; i < sorted.length; i++) {
+        var m = sorted[i];
+        var st = fcExpStatus(m.expiry);
+        var isLow = Number(m.qty) < Number(m.minQty);
+        var bcode = (m.barcode || '').toLowerCase();
+        var matchTxt = !search || m.commercial.toLowerCase().indexOf(search) !== -1 || m.dcb.toLowerCase().indexOf(search) !== -1 || m.batch.toLowerCase().indexOf(search) !== -1 || m.manufacturer.toLowerCase().indexOf(search) !== -1 || bcode.indexOf(search) !== -1;
+        var matchSt = statusF === 'all' ? true : (statusF === 'low' ? isLow : st.code === statusF);
+        if (matchTxt && matchSt) {
+          rows.push({ m: m, st: st, isLow: isLow });
+        }
+      }
+
+      var tbody = document.getElementById('inventory-body');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhum medicamento/lote encontrado.</td></tr>';
+        return;
+      }
+
+      var html = '';
+      for (var j = 0; j < rows.length; j++) {
+        var r = rows[j];
+        var rowCls = r.st.code === 'expired' ? 'row-expired' : (r.st.code === '30' ? 'row-expiring-30' : '');
+        var eanBadge = r.m.barcode ? '<span class="badge badge-ean">' + fcEsc(r.m.barcode) + '</span>' : '<span style="color:var(--text-muted);font-size:12px;">Sem EAN</span>';
+        html += '<tr class="' + rowCls + '">' +
+          '<td><div class="med-name">' + fcEsc(r.m.commercial) + '</div><div class="med-dcb">' + fcEsc(r.m.dcb) + '</div></td>' +
+          '<td><div>' + fcEsc(r.m.presentation) + '</div><div class="med-dcb">Fab.: ' + fcEsc(r.m.manufacturer) + '</div></td>' +
+          '<td>' + eanBadge + '</td>' +
+          '<td><strong>' + fcEsc(r.m.batch) + '</strong></td>' +
+          '<td><div style="font-weight: 600; margin-bottom:3px;">' + fcDateBR(r.m.expiry) + '</div><span class="badge ' + r.st.cls + '">' + r.st.label + '</span></td>' +
+          '<td><div style="font-size: 14.5px; font-weight: 800;">' + r.m.qty + ' un.</div><div class="med-dcb">Mínimo: ' + r.m.minQty + '</div>' + (r.isLow ? '<span class="badge badge-low">Reposição</span>' : '') + '</td>' +
+          '<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-in" onclick="fcOpenMov(\'' + r.m.id + '\', \'ENTRADA\')">+ Entrada</button><button type="button" class="btn btn-sm btn-out" onclick="fcOpenMov(\'' + r.m.id + '\', \'SAIDA\')">- Saída</button><button type="button" class="btn btn-sm btn-outline" onclick="fcOpenEdit(\'' + r.m.id + '\')">✏️</button></div></td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    function fcClearFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-status').value = 'all';
+      fcRenderInventory();
+    }
+
+    function fcRenderMovements() {
+      var search = (document.getElementById('search-log').value || '').toLowerCase().trim();
+      var typeF = document.getElementById('filter-log-type').value;
+      var filtered = [];
+
+      for (var i = 0; i < fcLogs.length; i++) {
+        var l = fcLogs[i];
+        var matchT = typeF === 'all' || l.type === typeF;
+        var matchS = !search || l.medName.toLowerCase().indexOf(search) !== -1 || l.batch.toLowerCase().indexOf(search) !== -1 || l.reason.toLowerCase().indexOf(search) !== -1 || l.operator.toLowerCase().indexOf(search) !== -1;
+        if (matchT && matchS) filtered.push(l);
+      }
+
+      var tbody = document.getElementById('movements-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhuma movimentação registrada ainda.</td></tr>';
+        return;
+      }
+
+      var html = '';
+      for (var j = 0; j < filtered.length; j++) {
+        var lg = filtered[j];
+        var isIn = lg.type === 'ENTRADA';
+        html += '<tr>' +
+          '<td style="white-space:nowrap;font-size:12px;">' + fcEsc(lg.timestamp) + '</td>' +
+          '<td><span class="badge ' + (isIn ? 'badge-ok' : 'badge-expired') + '">' + (isIn ? '▲ ENTRADA' : '▼ SAÍDA') + '</span></td>' +
+          '<td><strong>' + fcEsc(lg.medName) + '</strong></td>' +
+          '<td>' + fcEsc(lg.batch) + '</td>' +
+          '<td><strong>' + (isIn ? '+' : '-') + lg.qty + '</strong></td>' +
+          '<td>' + fcEsc(lg.reason) + '</td>' +
+          '<td><strong>' + fcEsc(lg.operator) + '</strong></td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    function fcOpenNew(prefillBarcode) {
+      document.getElementById('med-form').reset();
+      document.getElementById('med-id').value = '';
+      document.getElementById('med-barcode').value = prefillBarcode || '';
+      document.getElementById('med-modal-title').textContent = prefillBarcode ? 'Novo Cadastro (Código Bipado)' : 'Cadastrar Novo Medicamento / Lote';
+      document.getElementById('initial-operator-group').style.display = 'flex';
+      document.getElementById('med-operator').required = true;
+      document.getElementById('med-qty').disabled = false;
+      document.getElementById('med-modal').classList.add('open');
+      setTimeout(function() {
+        if (prefillBarcode) {
+          document.getElementById('med-commercial').focus();
+        } else {
+          document.getElementById('med-barcode').focus();
+        }
+      }, 50);
+    }
+
+    function fcOpenEdit(id) {
+      var m = null;
+      for (var i = 0; i < fcMeds.length; i++) {
+        if (fcMeds[i].id === id) { m = fcMeds[i]; break; }
+      }
+      if (!m) return;
+      document.getElementById('med-id').value = m.id;
+      document.getElementById('med-barcode').value = m.barcode || '';
+      document.getElementById('med-commercial').value = m.commercial;
+      document.getElementById('med-dcb').value = m.dcb;
+      document.getElementById('med-presentation').value = m.presentation;
+      document.getElementById('med-manufacturer').value = m.manufacturer;
+      document.getElementById('med-batch').value = m.batch;
+      document.getElementById('med-expiry').value = m.expiry;
+      document.getElementById('med-qty').value = m.qty;
+      document.getElementById('med-qty').disabled = true;
+      document.getElementById('med-min-qty').value = m.minQty;
+      document.getElementById('initial-operator-group').style.display = 'none';
+      document.getElementById('med-operator').required = false;
+      document.getElementById('med-modal-title').textContent = 'Editar Dados Cadastrais do Lote';
+      document.getElementById('med-modal').classList.add('open');
+    }
+
+    function fcSaveMed(e) {
+      e.preventDefault();
+      var id = document.getElementById('med-id').value;
+      var barcode = document.getElementById('med-barcode').value.trim();
+      var commercial = document.getElementById('med-commercial').value.trim();
+      var dcb = document.getElementById('med-dcb').value.trim();
+      var presentation = document.getElementById('med-presentation').value.trim();
+      var manufacturer = document.getElementById('med-manufacturer').value.trim();
+      var batch = document.getElementById('med-batch').value.trim().toUpperCase();
+      var expiry = document.getElementById('med-expiry').value;
+      var qty = parseInt(document.getElementById('med-qty').value, 10);
+      var minQty = parseInt(document.getElementById('med-min-qty').value, 10);
+      var operator = document.getElementById('med-operator').value.trim();
+
+      if (id) {
+        for (var i = 0; i < fcMeds.length; i++) {
+          if (fcMeds[i].id === id) {
+            fcMeds[i].barcode = barcode;
+            fcMeds[i].commercial = commercial;
+            fcMeds[i].dcb = dcb;
+            fcMeds[i].presentation = presentation;
+            fcMeds[i].manufacturer = manufacturer;
+            fcMeds[i].batch = batch;
+            fcMeds[i].expiry = expiry;
+            fcMeds[i].minQty = minQty;
+            break;
+          }
+        }
+      } else {
+        fcMeds.push({
+          id: 'med_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          barcode: barcode,
+          commercial: commercial,
+          dcb: dcb,
+          presentation: presentation,
+          manufacturer: manufacturer,
+          batch: batch,
+          expiry: expiry,
+          qty: qty,
+          minQty: minQty
+        });
+        if (qty > 0) {
+          var now = new Date();
+          fcLogs.unshift({
+            id: 'log_' + Date.now(),
+            timestamp: now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR'),
+            type: 'ENTRADA',
+            medName: commercial + ' (' + dcb + ') - ' + presentation,
+            batch: batch,
+            qty: qty,
+            reason: 'Cadastro Inicial',
+            operator: operator || 'Sistema'
+          });
+        }
+      }
+      fcPersist();
+      fcCloseModal('med-modal');
+      fcRefresh();
+      var scanInput = document.getElementById('barcode-scanner-input');
+      if (scanInput) scanInput.focus();
+    }
+
+    function fcOpenMov(medId, type) {
+      var m = null;
+      for (var i = 0; i < fcMeds.length; i++) {
+        if (fcMeds[i].id === medId) { m = fcMeds[i]; break; }
+      }
+      if (!m) return;
+      document.getElementById('mov-form').reset();
+      document.getElementById('mov-med-id').value = m.id;
+      document.getElementById('mov-type').value = type;
+      var isIn = type === 'ENTRADA';
+      document.getElementById('mov-modal-title').textContent = isIn ? 'Registrar Entrada de Estoque' : 'Registrar Saída / Dispensação (PVPS)';
+      document.getElementById('mov-med-info').textContent = m.commercial + ' (' + m.dcb + ') — ' + m.presentation;
+      document.getElementById('mov-batch-info').textContent = 'Lote: ' + m.batch + ' | Validade: ' + fcDateBR(m.expiry) + ' | Saldo atual: ' + m.qty + ' un.';
+
+      var sel = document.getElementById('mov-reason');
+      if (isIn) {
+        sel.innerHTML = '<option value="Reposição / Compra">Reposição / Compra</option><option value="Transferência Recebida">Transferência Recebida</option><option value="Ajuste de Inventário (+)">Ajuste de Inventário (+)</option>';
+        document.getElementById('mov-qty').removeAttribute('max');
+        document.getElementById('mov-submit-btn').className = 'btn btn-primary';
+      } else {
+        sel.innerHTML = '<option value="Dispensação">Dispensação</option><option value="Descarte por Validade">Descarte por Validade</option><option value="Avaria / Perda">Avaria / Perda</option><option value="Transferência Enviada">Transferência Enviada</option>';
+        document.getElementById('mov-qty').max = m.qty;
+        document.getElementById('mov-submit-btn').className = 'btn btn-danger';
+      }
+      document.getElementById('mov-modal').classList.add('open');
+    }
+
+    function fcSaveMov(e) {
+      e.preventDefault();
+      var medId = document.getElementById('mov-med-id').value;
+      var type = document.getElementById('mov-type').value;
+      var qty = parseInt(document.getElementById('mov-qty').value, 10);
+      var reason = document.getElementById('mov-reason').value;
+      var operator = document.getElementById('mov-operator').value.trim();
+
+      var m = null;
+      for (var i = 0; i < fcMeds.length; i++) {
+        if (fcMeds[i].id === medId) { m = fcMeds[i]; break; }
+      }
+      if (!m) return;
+
+      if (type === 'SAIDA') {
+        if (qty > m.qty) {
+          alert('Saída (' + qty + ') maior que o saldo disponível (' + m.qty + ').');
+          return;
+        }
+        m.qty -= qty;
+      } else {
+        m.qty += qty;
+      }
+
+      var now = new Date();
+      fcLogs.unshift({
+        id: 'log_' + Date.now(),
+        timestamp: now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR'),
+        type: type,
+        medName: m.commercial + ' (' + m.dcb + ') - ' + m.presentation,
+        batch: m.batch,
+        qty: qty,
+        reason: reason,
+        operator: operator
+      });
+
+      fcPersist();
+      fcCloseModal('mov-modal');
+      fcRefresh();
+      var scanInput = document.getElementById('barcode-scanner-input');
+      if (scanInput) scanInput.focus();
+    }
+
+    function fcDownload(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function fcExportJSON() {
+      var payload = { app: 'FarmaControl PVPS', exportedAt: new Date().toISOString(), medications: fcMeds, movements: fcLogs };
+      fcDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'backup_farmacia_' + new Date().toISOString().slice(0, 10) + '.json');
+    }
+
+    function fcImportJSON(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          var data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data.medications) || !Array.isArray(data.movements)) throw new Error();
+          if (confirm('Restaurar ' + data.medications.length + ' lotes e ' + data.movements.length + ' registros?')) {
+            fcMeds = data.medications;
+            fcLogs = data.movements;
+            fcPersist();
+            fcRefresh();
+            alert('Backup restaurado com sucesso!');
+          }
+        } catch (err) {
+          alert('Arquivo JSON inválido.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function fcExportInvCSV() {
+      var headers = ['Codigo de Barras', 'Nome Comercial', 'Principio Ativo (DCB)', 'Apresentacao', 'Fabricante', 'Lote', 'Validade', 'Status', 'Qtd Atual', 'Estoque Minimo'];
+      var sorted = fcSortedMeds();
+      var lines = [headers.join(';')];
+      for (var i = 0; i < sorted.length; i++) {
+        var m = sorted[i];
+        var vals = [m.barcode || '', m.commercial, m.dcb, m.presentation, m.manufacturer, m.batch, fcDateBR(m.expiry), fcExpStatus(m.expiry).label, m.qty, m.minQty];
+        lines.push(vals.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'));
+      }
+      fcDownload(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), 'inventario_pvps_' + new Date().toISOString().slice(0, 10) + '.csv');
+    }
+
+    function fcExportMovCSV() {
+      var headers = ['Data/Hora', 'Tipo', 'Medicamento', 'Lote', 'Quantidade', 'Motivo', 'Responsavel'];
+      var lines = [headers.join(';')];
+      for (var i = 0; i < fcLogs.length; i++) {
+        var l = fcLogs[i];
+        var vals = [l.timestamp, l.type, l.medName, l.batch, l.qty, l.reason, l.operator];
+        lines.push(vals.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'));
+      }
+      fcDownload(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), 'auditoria_' + new Date().toISOString().slice(0, 10) + '.csv');
+    }
+
+    function fcLoadSample() {
+      if (fcMeds.length > 0 && !confirm('Substituir pelos 5 medicamentos de exemplo?')) return;
+      function addDays(d) {
+        var dt = new Date();
+        dt.setDate(dt.getDate() + d);
+        return dt.toISOString().slice(0, 10);
+      }
+      var todayStr = new Date().toLocaleDateString('pt-BR');
+      fcMeds = [
+        { id: 's1', barcode: '7896015512341', commercial: 'Amoxil BD', dcb: 'Amoxicilina Tri-hidratada', presentation: 'Suspensão Oral 400 mg/5 mL', manufacturer: 'GSK', batch: 'AMX9021', expiry: addDays(18), qty: 2, minQty: 3 },
+        { id: 's2', barcode: '7891058004512', commercial: 'Novalgina', dcb: 'Dipirona Monoidratada', presentation: 'Comprimido 1 g', manufacturer: 'Sanofi', batch: 'DIP4410', expiry: addDays(-5), qty: 1, minQty: 5 },
+        { id: 's3', barcode: '7891058009883', commercial: 'Lantus SoloStar', dcb: 'Insulina Glargina', presentation: 'Solução Injetável 100 UI/mL', manufacturer: 'Sanofi', batch: 'INS7782', expiry: addDays(45), qty: 2, minQty: 2 },
+        { id: 's4', barcode: '7896226501129', commercial: 'Rivotril', dcb: 'Clonazepam', presentation: 'Comprimido 2 mg', manufacturer: 'Biopas', batch: 'CLO1129', expiry: addDays(210), qty: 10, minQty: 2 },
+        { id: 's5', barcode: '7896422505530', commercial: 'Losartana Potássica Genérico', dcb: 'Losartana Potássica', presentation: 'Comprimido Revestido 50 mg', manufacturer: 'Medley', batch: 'LOS5530', expiry: addDays(340), qty: 25, minQty: 5 }
+      ];
+      fcLogs = [
+        { id: 'ls1', timestamp: todayStr + ' 08:30:00', type: 'ENTRADA', medName: 'Losartana Potássica Genérico (Losartana Potássica) - Comprimido Revestido 50 mg', batch: 'LOS5530', qty: 25, reason: 'Reposição / Compra', operator: 'Farm. Resp.' },
+        { id: 'ls2', timestamp: todayStr + ' 09:15:00', type: 'SAIDA', medName: 'Amoxil BD (Amoxicilina Tri-hidratada) - Suspensão Oral 400 mg/5 mL', batch: 'AMX9021', qty: 1, reason: 'Dispensação', operator: 'Farm. Resp.' }
+      ];
+      fcPersist();
+      fcRefresh();
+      alert('5 medicamentos de exemplo carregados!');
+    }
+
+    function fcClearAll() {
+      if (!confirm('Apagar todos os registros?')) return;
+      if (!confirm('CONFIRMAÇÃO FINAL: Zerar todo o sistema?')) return;
+      fcMeds = [];
+      fcLogs = [];
+      fcPersist();
+      fcRefresh();
+    }
+
+    fcInit();
+  </script>
+</body>
+</html>
