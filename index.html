@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FarmaControl PVPS | CEPIC • InsCer</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
       --bg-app: #eef3f2;
@@ -89,7 +90,7 @@
       overflow-y: auto;
     }
 
-    /* Barra de Bipagem USB */
+    /* Barra de Bipagem USB / 2D */
     .scanner-bar {
       background: #ffffff;
       border: 1px solid var(--border-soft);
@@ -102,11 +103,36 @@
       box-shadow: 0 4px 16px rgba(1, 160, 142, 0.08);
       flex-wrap: wrap;
     }
-    .scanner-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(1, 160, 142, 0.12); color: var(--inscer-teal); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .scanner-bar label { font-size: 13px; font-weight: 700; color: var(--inscer-teal-dark); white-space: nowrap; }
+    .scan-mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .mode-pill {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .mode-pill.active {
+      background: #ffffff;
+      color: var(--inscer-teal-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
     .scanner-bar input {
       flex: 1;
-      min-width: 220px;
+      min-width: 210px;
       border: 1.5px solid #cbd5e1;
       border-radius: 11px;
       padding: 9px 14px;
@@ -133,6 +159,7 @@
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: linear-gradient(135deg, #01A08E 0%, #03AC84 100%); color: white; box-shadow: 0 4px 12px rgba(1, 160, 142, 0.25); }
     .btn-primary:hover { opacity: 0.94; }
+    .btn-camera { background: linear-gradient(135deg, #0284c7 0%, #01A08E 100%); color: white; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
     .btn-success { background: #03AC84; color: white; }
     .btn-warning { background: #F5A057; color: white; }
     .btn-danger { background: #E5262B; color: white; }
@@ -254,7 +281,7 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal { background: #ffffff; width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
-    .modal-sm { max-width: 420px; z-index: 1001; }
+    .modal-sm { max-width: 440px; z-index: 1001; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
     .modal-header h3 { font-size: 17px; color: #0f172a; }
     .close-btn { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted); }
@@ -267,6 +294,9 @@
     .input-with-btn { display: flex; gap: 8px; align-items: center; }
     .input-with-btn select { flex: 1; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+    /* Visor Câmera 2D */
+    #qr-reader { width: 100%; border-radius: 14px; overflow: hidden; border: 2px solid var(--inscer-teal); background: #0f172a; }
 
     /* Toast */
     #toast-box { position: fixed; bottom: 20px; right: 20px; z-index: 1100; display: flex; flex-direction: column; gap: 8px; }
@@ -303,10 +333,12 @@
 
   <main>
     <div class="scanner-bar">
-      <div class="scanner-icon">🔫</div>
-      <label for="barcode-input">Bipagem USB:</label>
-      <input type="text" id="barcode-input" placeholder="Clique e bipe o código de barras (EAN) ou lote..." autocomplete="off">
-      <button type="button" class="btn btn-primary" onclick="fcScan()">Bipar / Movimentar</button>
+      <div class="scan-mode-switch" role="group" aria-label="Modo de bipagem">
+        <button type="button" id="mode-usb" class="mode-pill active" onclick="fcSetScanMode('USB')">🔫 Leitor USB</button>
+        <button type="button" id="mode-2d" class="mode-pill" onclick="fcSetScanMode('2D')">📱 Câmera 2D / Celular</button>
+      </div>
+      <input type="text" id="barcode-input" placeholder="Clique e bipe o código de barras (EAN) ou digite o lote..." autocomplete="off">
+      <button type="button" id="btn-scan-action" class="btn btn-primary" onclick="fcHandleScanAction()">Bipar / Movimentar</button>
     </div>
 
     <!-- VIEW 1: DASHBOARD -->
@@ -520,6 +552,24 @@
     </section>
   </main>
 
+  <!-- MODAL LEITOR CÂMERA 2D / CELULAR -->
+  <div id="modal-scanner" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Leitor 2D / DataMatrix (Câmera)</h3>
+        <button type="button" class="close-btn" onclick="fcStopCameraScanner()">&times;</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+        Aponte a câmera do celular para o <strong>DataMatrix GS1</strong>, <strong>QR Code</strong> ou código de barras da embalagem.
+      </p>
+      <div id="qr-reader"></div>
+      <div id="camera-error" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:#fef2f2; color:#b91c1c; font-size:12px;"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="fcStopCameraScanner()">Fechar Câmera</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL NOVO / EDITAR MEDICAMENTO -->
   <div id="modal-item" class="modal-backdrop">
     <div class="modal">
@@ -531,7 +581,7 @@
         <input type="hidden" id="item-id">
         <div class="form-grid">
           <div class="form-group">
-            <label>Código de Barras (EAN)</label>
+            <label>Código de Barras (EAN / GTIN)</label>
             <input type="text" id="item-ean" placeholder="Ex: 7891106910421">
           </div>
           <div class="form-group">
@@ -691,6 +741,108 @@
     let items = [];
     let moves = [];
     let staffList = [];
+    let scanMode = 'USB';
+    let html5QrScanner = null;
+
+    function fcSetScanMode(mode) {
+      scanMode = mode;
+      const btnUsb = document.getElementById('mode-usb');
+      const btn2d = document.getElementById('mode-2d');
+      const input = document.getElementById('barcode-input');
+      const actionBtn = document.getElementById('btn-scan-action');
+
+      if (mode === '2D') {
+        btn2d.classList.add('active');
+        btnUsb.classList.remove('active');
+        input.placeholder = 'Clique em "Abrir Câmera 2D" ou cole o código DataMatrix/QR...';
+        actionBtn.className = 'btn btn-camera';
+        actionBtn.textContent = '📷 Abrir Câmera 2D';
+      } else {
+        btnUsb.classList.add('active');
+        btn2d.classList.remove('active');
+        input.placeholder = 'Clique e bipe o código de barras (EAN) ou digite o lote...';
+        actionBtn.className = 'btn btn-primary';
+        actionBtn.textContent = 'Bipar / Movimentar';
+        input.focus();
+      }
+    }
+
+    function fcHandleScanAction() {
+      const val = document.getElementById('barcode-input').value.trim();
+      if (scanMode === '2D' && !val) {
+        fcStartCameraScanner();
+      } else {
+        fcScan();
+      }
+    }
+
+    function fcParseGS1(raw) {
+      const clean = raw.replace(/\x1d/g, '|').replace(/[()]/g, '');
+      const result = { ean: '', batch: '', expiry: '' };
+
+      // Tenta extrair GTIN (01) de 14 dígitos
+      const gtinMatch = clean.match(/^01(\d{14})(.*)/);
+      if (gtinMatch) {
+        result.ean = gtinMatch[1].replace(/^0+/, '');
+        let rest = gtinMatch[2];
+        // Validade (17) AAMMDD
+        const expMatch = rest.match(/17(\d{6})/);
+        if (expMatch) {
+          const yy = expMatch[1].slice(0, 2);
+          const mm = expMatch[1].slice(2, 4);
+          let dd = expMatch[1].slice(4, 6);
+          if (dd === '00') dd = '28';
+          result.expiry = `20${yy}-${mm}-${dd}`;
+        }
+        // Lote (10)
+        const batchMatch = rest.match(/10([A-Za-z0-9\-]+)/);
+        if (batchMatch) {
+          result.batch = batchMatch[1].split('|')[0];
+        }
+      } else {
+        result.ean = raw.trim();
+      }
+      return result;
+    }
+
+    function fcStartCameraScanner() {
+      const modal = document.getElementById('modal-scanner');
+      const errBox = document.getElementById('camera-error');
+      errBox.style.display = 'none';
+      modal.classList.add('open');
+
+      if (typeof Html5Qrcode === 'undefined') {
+        errBox.textContent = 'Biblioteca de câmera indisponível offline. Conecte-se à internet para carregar o leitor 2D.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      html5QrScanner = new Html5Qrcode('qr-reader');
+      html5QrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 240, height: 240 } },
+        (decodedText) => {
+          fcStopCameraScanner();
+          fcProcessScannedCode(decodedText);
+        },
+        () => {}
+      ).catch((err) => {
+        errBox.textContent = 'Não foi possível acessar a câmera. Verifique a permissão do navegador (HTTPS) ou use o campo manual.';
+        errBox.style.display = 'block';
+      });
+    }
+
+    function fcStopCameraScanner() {
+      document.getElementById('modal-scanner').classList.remove('open');
+      if (html5QrScanner) {
+        html5QrScanner.stop().then(() => {
+          html5QrScanner.clear();
+          html5QrScanner = null;
+        }).catch(() => {
+          html5QrScanner = null;
+        });
+      }
+    }
 
     function fcLoad() {
       try {
@@ -772,7 +924,7 @@
       el.className = 'toast';
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+      setTimeout(() => el.remove(), 3500);
     }
 
     function fcTab(tabName) {
@@ -1048,16 +1200,17 @@
       }
     }
 
-    function fcOpenNew(prefillEan = '') {
+    function fcOpenNew(prefill = {}) {
+      if (typeof prefill === 'string') prefill = { ean: prefill };
       fcPopulateStaffSelects();
       document.getElementById('item-id').value = '';
-      document.getElementById('item-ean').value = prefillEan;
+      document.getElementById('item-ean').value = prefill.ean || '';
       document.getElementById('item-name').value = '';
       document.getElementById('item-dcb').value = '';
       document.getElementById('item-form').value = 'Solução Injetável';
       document.getElementById('item-dosage').value = '';
-      document.getElementById('item-batch').value = '';
-      document.getElementById('item-expiry').value = '';
+      document.getElementById('item-batch').value = prefill.batch || '';
+      document.getElementById('item-expiry').value = prefill.expiry || '';
       document.getElementById('item-qty').value = 10;
       document.getElementById('item-min').value = 5;
       document.getElementById('modal-item').classList.add('open');
@@ -1191,18 +1344,22 @@
       fcToast('Lote removido.');
     }
 
-    function fcScan() {
-      const input = document.getElementById('barcode-input');
-      const code = input.value.trim();
-      if (!code) return;
-      input.value = '';
+    function fcProcessScannedCode(rawCode) {
+      const parsed = fcParseGS1(rawCode);
+      const code = parsed.ean || rawCode.trim();
+      const batch = parsed.batch || '';
 
       const matches = items
-        .filter(it => (it.ean === code || it.batch.toLowerCase() === code.toLowerCase()) && it.qty > 0)
+        .filter(it => {
+          const matchEan = it.ean && (it.ean === code || it.ean.endsWith(code) || code.endsWith(it.ean));
+          const matchBatch = batch && it.batch.toLowerCase() === batch.toLowerCase();
+          const matchDirectBatch = it.batch.toLowerCase() === code.toLowerCase();
+          return (matchEan || matchBatch || matchDirectBatch) && it.qty > 0;
+        })
         .sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
 
       if (matches.length > 0) {
-        const target = matches[0];
+        const target = (batch && matches.find(m => m.batch.toLowerCase() === batch.toLowerCase())) || matches[0];
         const isExpired = fcDaysTo(target.expiry) < 0;
         fcToast(isExpired
           ? `Atenção: Lote ${target.batch} está VENCIDO! Selecione baixa por vencimento.`
@@ -1210,9 +1367,20 @@
         );
         fcOpenMove(target.id, isExpired ? 'VENCIDO' : 'SAIDA');
       } else {
-        fcToast('Código não localizado no saldo ativo. Abrindo cadastro...');
-        fcOpenNew(code);
+        fcToast(parsed.batch
+          ? `Código 2D lido (Lote ${parsed.batch}). Preencha o nome do item para cadastrar.`
+          : 'Código não localizado no saldo ativo. Abrindo cadastro...'
+        );
+        fcOpenNew(parsed);
       }
+    }
+
+    function fcScan() {
+      const input = document.getElementById('barcode-input');
+      const code = input.value.trim();
+      if (!code) return;
+      input.value = '';
+      fcProcessScannedCode(code);
     }
 
     document.getElementById('barcode-input').addEventListener('keydown', function(e) {
