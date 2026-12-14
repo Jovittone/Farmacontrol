@@ -41,7 +41,7 @@
 
     aside { width: 260px; background-color: var(--sidebar-bg); color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; border-right: 1px solid var(--sidebar-border); }
     .brand { padding: 24px 20px; border-bottom: 1px solid var(--sidebar-border); display: flex; align-items: center; gap: 12px; }
-    .brand-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #01A08E, #03AC84); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; color: white; box-shadow: 0 2px 6px rgba(1, 160, 142, 0.35); }
+   .brand-icon { width: 42px; height: 42px; background-color: #ffffff; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
     .brand h1 { font-size: 17px; font-weight: 700; color: #ffffff; }
     .brand span { font-size: 11px; color: #a7d5cf; display: block; margin-top: 2px; }
 
@@ -155,8 +155,8 @@
       </div>
     </div>
     <nav>
-      <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')">📊 Painel (Dashboard)</button>
-      <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')">💊 Estoque Atual (PVPS)</button>
+      <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')">📊 Painel</button>
+      <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')">💊 Estoque Atual</button>
       <button type="button" id="nav-movements" class="nav-btn" onclick="fcTab('movements')">📋 Movimentações & Auditoria</button>
       <button type="button" id="nav-backup" class="nav-btn" onclick="fcTab('backup')">💾 Backup & Dados</button>
     </nav>
@@ -168,7 +168,7 @@
 
   <main>
     <div class="scanner-bar">
-      <div class="scanner-label">🔫 Leitor USB (Código de Barras):</div>
+      <div class="scanner-label">Leitor USB (Código de Barras):</div>
       <div class="scanner-input-wrap">
         <input type="text" id="barcode-scanner-input" class="scanner-input" placeholder="Clique aqui e bipe o código de barras da embalagem..." onkeydown="fcHandleScanKey(event)">
         <button type="button" class="btn btn-primary" onclick="fcProcessBarcode()">Buscar / Bipar</button>
@@ -231,7 +231,7 @@
     <section id="tab-inventory" class="tab-content">
       <header class="page-header">
         <div>
-          <h2>Estoque Atual — Ordenação PVPS</h2>
+          <h2>Estoque Atual</h2>
           <p>Ordenado automaticamente do vencimento mais próximo para o mais distante (Primeiro que Vence, Primeiro que Sai).</p>
         </div>
         <button type="button" class="btn btn-primary" onclick="fcOpenNew('')">+ Novo Medicamento / Lote</button>
