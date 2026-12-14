@@ -57,19 +57,19 @@
     .brand h1 { font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: -0.2px; line-height: 1.2; }
     .brand span { font-size: 12px; color: rgba(255, 255, 255, 0.88); display: block; margin-top: 2px; }
 
-    nav { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+    nav { display: flex; flex-direction: row; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent;
       border: none;
       color: rgba(255, 255, 255, 0.9);
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
@@ -189,36 +189,37 @@
     .section-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
 
     /* Cards Gradientes */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .kpi-card {
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px 20px;
       color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.14);
     }
     .kpi-card.teal { background: linear-gradient(135deg, #01A08E 0%, #03AC84 100%); }
     .kpi-card.cyan { background: linear-gradient(135deg, #35B6B4 0%, #4EA388 100%); }
+    .kpi-card.blue { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); }
     .kpi-card.amber { background: linear-gradient(135deg, #FDC533 0%, #F5A057 100%); }
     .kpi-card.red { background: linear-gradient(135deg, #F5A057 0%, #E5262B 100%); }
 
     .kpi-icon-circle {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 20px;
       flex-shrink: 0;
     }
-    .kpi-info .value { font-size: 28px; font-weight: 800; line-height: 1.1; }
-    .kpi-info .label { font-size: 13px; font-weight: 600; opacity: 0.92; margin-top: 3px; }
+    .kpi-info .value { font-size: 24px; font-weight: 800; line-height: 1.15; }
+    .kpi-info .label { font-size: 12.5px; font-weight: 600; opacity: 0.92; margin-top: 3px; }
 
     /* Grid de Gráficos */
     .charts-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 22px; }
@@ -232,7 +233,7 @@
       border: 1px solid rgba(226, 232, 240, 0.7);
       margin-bottom: 20px;
     }
-    .card-box-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .card-box-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .card-box-title { font-size: 15.5px; font-weight: 700; color: #0f172a; }
     .card-box-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
@@ -280,7 +281,7 @@
     /* Modais */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #ffffff; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .modal { background: #ffffff; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
     .modal-sm { max-width: 440px; z-index: 1002; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
     .modal-header h3 { font-size: 17px; color: #0f172a; }
@@ -386,6 +387,7 @@
       <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')">📊 Painel Geral</button>
       <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')">💊 Estoque PVPS</button>
       <button type="button" id="nav-movements" class="nav-btn" onclick="fcTab('movements')">📋 Auditoria</button>
+      <button type="button" id="nav-reports" class="nav-btn" onclick="fcTab('reports')">💰 Custos &amp; Relatórios</button>
       <button type="button" id="nav-backup" class="nav-btn" onclick="fcTab('backup')">💾 Backup &amp; Dados</button>
     </nav>
     <div class="sidebar-footer">
@@ -408,7 +410,7 @@
       <div class="section-header">
         <div>
           <h2>Dashboard Farmacêutico</h2>
-          <p class="section-subtitle">Monitoramento PVPS, rastreabilidade DCB, fluxo de dispensação e alertas de estoque.</p>
+          <p class="section-subtitle">Monitoramento PVPS, rastreabilidade DCB, valoração de estoque e alertas.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center;">
           <span id="today-badge" style="font-size:12px; color:#475569; background:#ffffff; padding:8px 14px; border-radius:12px; border:1px solid #e2e8f0; font-weight:600;"></span>
@@ -429,6 +431,13 @@
           <div class="kpi-info">
             <div class="value" id="kpi-total-units">0</div>
             <div class="label">Unidades Disponíveis</div>
+          </div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-icon-circle">💰</div>
+          <div class="kpi-info">
+            <div class="value" id="kpi-total-value">R$ 0,00</div>
+            <div class="label">Valor em Estoque</div>
           </div>
         </div>
         <div class="kpi-card amber">
@@ -505,6 +514,7 @@
                 <th>Validade</th>
                 <th>Status</th>
                 <th>Saldo</th>
+                <th>Custo Unit.</th>
                 <th>Ação</th>
               </tr>
             </thead>
@@ -519,7 +529,7 @@
       <div class="section-header">
         <div>
           <h2>Estoque Completo (PVPS)</h2>
-          <p class="section-subtitle">Gerencie lotes, entradas, dispensações e baixas por vencimento.</p>
+          <p class="section-subtitle">Gerencie lotes, custos unitários, entradas, dispensações e baixas por vencimento.</p>
         </div>
         <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Cadastrar Lote(s)</button>
       </div>
@@ -551,6 +561,7 @@
                 <th>Lote</th>
                 <th>Validade</th>
                 <th>Saldo / Mín.</th>
+                <th>Custo Unit. / Total</th>
                 <th>Responsável</th>
                 <th>Status</th>
                 <th>Movimentar</th>
@@ -580,6 +591,7 @@
                 <th>Medicamento (Ref. / DCB)</th>
                 <th>Lote</th>
                 <th>Qtd</th>
+                <th>Custo Mov.</th>
                 <th>Responsável</th>
                 <th>Observação</th>
               </tr>
@@ -590,7 +602,81 @@
       </div>
     </section>
 
-    <!-- VIEW 4: BACKUP -->
+    <!-- VIEW 4: CUSTOS & RELATÓRIOS MENSAIS -->
+    <section id="view-reports" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Custos &amp; Relatório Financeiro Mensal</h2>
+          <p class="section-subtitle">Fechamento mensal de aquisições, consumo clínico e perdas por vencimento (CEPIC • InsCer).</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label for="report-month" style="font-size:13px; font-weight:700; color:var(--text-muted);">Mês de Referência:</label>
+          <input type="month" id="report-month" onchange="fcRenderReports()" style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:11px; font-size:13.5px; background:#ffffff; font-weight:600;">
+          <button type="button" class="btn btn-success" onclick="fcExportMonthlyCostCSV()">📊 Exportar Relatório Mensal (.csv)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card teal">
+          <div class="kpi-icon-circle">📥</div>
+          <div class="kpi-info">
+            <div class="value" id="rep-in-cost">R$ 0,00</div>
+            <div class="label">Entradas / Aquisições no Mês</div>
+          </div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-icon-circle">💉</div>
+          <div class="kpi-info">
+            <div class="value" id="rep-out-cost">R$ 0,00</div>
+            <div class="label">Consumo / Dispensação no Mês</div>
+          </div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-icon-circle">🗑️</div>
+          <div class="kpi-info">
+            <div class="value" id="rep-exp-cost">R$ 0,00</div>
+            <div class="label">Perda por Vencimento no Mês</div>
+          </div>
+        </div>
+        <div class="kpi-card cyan">
+          <div class="kpi-icon-circle">🏦</div>
+          <div class="kpi-info">
+            <div class="value" id="rep-stock-cost">R$ 0,00</div>
+            <div class="label">Saldo Atual Imobilizado</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-box-header">
+          <div>
+            <div class="card-box-title">Consolidação Financeira por Medicamento / Operação no Mês</div>
+            <div class="card-box-sub" id="rep-period-subtitle">Resumo detalhado das movimentações valoradas no período selecionado</div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicamento (Ref. / DCB)</th>
+                <th>Categoria</th>
+                <th>Lote</th>
+                <th>Custo Unit.</th>
+                <th>Qtd Entrada</th>
+                <th>Total Entradas</th>
+                <th>Qtd Dispensada</th>
+                <th>Total Dispensado</th>
+                <th>Qtd Vencida</th>
+                <th>Perda Vencimento</th>
+              </tr>
+            </thead>
+            <tbody id="report-summary-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: BACKUP -->
     <section id="view-backup" class="view-section">
       <div class="section-header">
         <div>
@@ -600,13 +686,13 @@
       </div>
       <div class="card-box">
         <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px; line-height:1.5;">
-          Os dados (lotes, movimentações e colaboradores cadastrados) são gravados localmente neste navegador. Exporte regularmente uma cópia de segurança em <strong>JSON</strong> ou gere a planilha em <strong>CSV</strong> para prestação de contas.
+          Os dados (lotes, custos unitários, movimentações e colaboradores cadastrados) são gravados localmente neste navegador. Exporte regularmente uma cópia de segurança em <strong>JSON</strong> ou gere a planilha em <strong>CSV</strong> para prestação de contas.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" onclick="fcExportJSON()">⬇️ Exportar Backup (.json)</button>
           <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file').click()">⬆️ Restaurar Backup (.json)</button>
           <input type="file" id="import-file" accept=".json" style="display:none;" onchange="fcImportJSON(event)">
-          <button type="button" class="btn btn-success" onclick="fcExportCSV()">📊 Exportar Planilha (.csv)</button>
+          <button type="button" class="btn btn-success" onclick="fcExportCSV()">📊 Exportar Inventário Completo (.csv)</button>
           <button type="button" class="btn btn-outline" onclick="fcSeedDemo()">🧪 Carregar Dados Exemplo</button>
           <button type="button" class="btn btn-danger" onclick="fcResetAll()">🗑️ Limpar Banco</button>
         </div>
@@ -632,7 +718,7 @@
     </div>
   </div>
 
-  <!-- MODAL NOVO MEDICAMENTO (COM MÚLTIPLOS LOTES NA MESMA BIPAGEM) -->
+  <!-- MODAL NOVO MEDICAMENTO (COM MÚLTIPLOS LOTES E CUSTO UNITÁRIO) -->
   <div id="modal-item" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -691,10 +777,14 @@
             <input type="text" id="item-dosage" required placeholder="Ex: 1,0 mmol/mL - Frasco 15mL">
           </div>
           <div class="form-group">
+            <label>Custo Unitário (R$) *</label>
+            <input type="number" id="item-cost" step="0.01" min="0" required placeholder="Ex: 145.50" value="0.00">
+          </div>
+          <div class="form-group">
             <label>Estoque Mínimo de Alerta (por lote) *</label>
             <input type="number" id="item-min" min="0" required value="5">
           </div>
-          <div class="form-group">
+          <div class="form-group full">
             <label>Responsável pelo Cadastro *</label>
             <div class="input-with-btn">
               <select id="item-staff" required></select>
@@ -765,7 +855,15 @@
           </div>
           <div class="form-group">
             <label>Quantidade *</label>
-            <input type="number" id="move-qty" min="1" value="1" required>
+            <input type="number" id="move-qty" min="1" value="1" oninput="fcUpdateMoveCostPreview()" required>
+          </div>
+          <div class="form-group">
+            <label>Custo Unitário desta Operação (R$) *</label>
+            <input type="number" id="move-unit-cost" step="0.01" min="0" oninput="fcUpdateMoveCostPreview()" required>
+          </div>
+          <div class="form-group">
+            <label>Total Estimado da Operação</label>
+            <div id="move-total-preview" style="padding:9px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; font-size:13.5px; font-weight:700; color:#017a6c;">R$ 0,00</div>
           </div>
           <div class="form-group full">
             <label>Responsável pela Movimentação *</label>
@@ -827,6 +925,27 @@
     let scanMode = 'USB';
     let html5QrScanner = null;
     let cameraContext = 'GLOBAL';
+
+    function fcMoney(val) {
+      const num = Number(val) || 0;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function fcCurrentYearMonth() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function fcMoveMatchesMonth(move, ym) {
+      if (move.isoDate && move.isoDate.startsWith(ym)) return true;
+      if (move.date) {
+        const parts = move.date.split(' ')[0].split('/');
+        if (parts.length === 3) {
+          return `${parts[2]}-${parts[1]}` === ym;
+        }
+      }
+      return false;
+    }
 
     function fcSetScanMode(mode) {
       scanMode = mode;
@@ -1227,22 +1346,104 @@
       `).join('');
     }
 
+    function fcRenderReports() {
+      const ymInput = document.getElementById('report-month');
+      if (ymInput && !ymInput.value) ymInput.value = fcCurrentYearMonth();
+      const ym = ymInput ? ymInput.value : fcCurrentYearMonth();
+
+      const monthMoves = moves.filter(m => fcMoveMatchesMonth(m, ym));
+      let totalInCost = 0;
+      let totalOutCost = 0;
+      let totalExpCost = 0;
+
+      const summaryMap = {};
+
+      monthMoves.forEach(m => {
+        const unitCost = Number(m.unitCost) || 0;
+        const moveTotal = m.totalCost !== undefined ? Number(m.totalCost) : (Number(m.qty) * unitCost);
+
+        if (m.type === 'ENTRADA') totalInCost += moveTotal;
+        else if (m.type === 'VENCIDO') totalExpCost += moveTotal;
+        else totalOutCost += moveTotal;
+
+        const key = `${m.name}||${m.batch}`;
+        if (!summaryMap[key]) {
+          const refItem = items.find(it => it.name === m.name && it.batch === m.batch);
+          summaryMap[key] = {
+            name: m.name,
+            dcb: m.dcb || (refItem ? refItem.dcb : '-'),
+            category: m.category || (refItem ? refItem.category : '-'),
+            batch: m.batch,
+            unitCost,
+            inQty: 0, inCost: 0,
+            outQty: 0, outCost: 0,
+            expQty: 0, expCost: 0
+          };
+        }
+        const entry = summaryMap[key];
+        if (m.type === 'ENTRADA') {
+          entry.inQty += Number(m.qty);
+          entry.inCost += moveTotal;
+        } else if (m.type === 'VENCIDO') {
+          entry.expQty += Number(m.qty);
+          entry.expCost += moveTotal;
+        } else {
+          entry.outQty += Number(m.qty);
+          entry.outCost += moveTotal;
+        }
+      });
+
+      const stockTotalCost = items.reduce((acc, it) => acc + (Number(it.qty) * (Number(it.unitCost) || 0)), 0);
+
+      document.getElementById('rep-in-cost').textContent = fcMoney(totalInCost);
+      document.getElementById('rep-out-cost').textContent = fcMoney(totalOutCost);
+      document.getElementById('rep-exp-cost').textContent = fcMoney(totalExpCost);
+      document.getElementById('rep-stock-cost').textContent = fcMoney(stockTotalCost);
+
+      const [yr, mo] = ym.split('-');
+      document.getElementById('rep-period-subtitle').textContent = `Fechamento financeiro referente a ${mo}/${yr} (${monthMoves.length} movimentações registradas)`;
+
+      const rows = Object.values(summaryMap);
+      const tbody = document.getElementById('report-summary-body');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:26px; color:#64748b;">Nenhuma movimentação com custo registrada em ${mo}/${yr}.</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong><span class="sub-cell">DCB: ${r.dcb}</span></td>
+            <td>${r.category}</td>
+            <td><code>${r.batch}</code></td>
+            <td>${fcMoney(r.unitCost)}</td>
+            <td>${r.inQty} un</td>
+            <td style="color:#017a6c; font-weight:700;">${fcMoney(r.inCost)}</td>
+            <td>${r.outQty} un</td>
+            <td style="color:#0369a1; font-weight:700;">${fcMoney(r.outCost)}</td>
+            <td>${r.expQty} un</td>
+            <td style="color:#b91c1c; font-weight:700;">${fcMoney(r.expCost)}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
     function fcRender() {
       const sorted = [...items].sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
       const totalUnits = sorted.reduce((acc, it) => acc + Number(it.qty), 0);
+      const totalValue = sorted.reduce((acc, it) => acc + (Number(it.qty) * (Number(it.unitCost) || 0)), 0);
       const expiring = sorted.filter(it => fcDaysTo(it.expiry) <= 60).length;
       const lowStock = sorted.filter(it => Number(it.qty) <= Number(it.min)).length;
 
       document.getElementById('kpi-total-items').textContent = sorted.length;
       document.getElementById('kpi-total-units').textContent = totalUnits;
+      document.getElementById('kpi-total-value').textContent = fcMoney(totalValue);
       document.getElementById('kpi-expiring').textContent = expiring;
       document.getElementById('kpi-low-stock').textContent = lowStock;
 
       fcRenderCharts();
+      fcRenderReports();
 
       const dashBody = document.getElementById('dashboard-pvps-body');
       if (!sorted.length) {
-        dashBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:26px; color:#64748b;">Nenhum lote cadastrado. Clique em <strong>+ Novo Cadastro</strong> ou carregue dados de exemplo em Backup.</td></tr>`;
+        dashBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:26px; color:#64748b;">Nenhum lote cadastrado. Clique em <strong>+ Novo Cadastro</strong> ou carregue dados de exemplo em Backup.</td></tr>`;
       } else {
         dashBody.innerHTML = sorted.slice(0, 8).map((it, idx) => `
           <tr>
@@ -1258,6 +1459,7 @@
             <td>${fcFormatDate(it.expiry)}</td>
             <td>${fcStatusBadge(it)}</td>
             <td><strong>${it.qty}</strong> un</td>
+            <td>${fcMoney(it.unitCost)}</td>
             <td><button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', '${fcDaysTo(it.expiry) < 0 ? 'VENCIDO' : 'SAIDA'}')" ${it.qty <= 0 ? 'disabled' : ''}>Movimentar</button></td>
           </tr>
         `).join('');
@@ -1280,52 +1482,64 @@
 
       const invBody = document.getElementById('inventory-body');
       if (!filtered.length) {
-        invBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Nenhum item encontrado para este filtro.</td></tr>`;
+        invBody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b;">Nenhum item encontrado para este filtro.</td></tr>`;
       } else {
-        invBody.innerHTML = filtered.map(it => `
-          <tr>
-            <td><code>${it.ean || '-'}</code></td>
-            <td>
-              <strong>${it.name}</strong>
-              <span class="sub-cell">DCB: ${it.dcb || '-'} • ${it.category}</span>
-            </td>
-            <td>
-              ${it.form || '-'}
-              <span class="sub-cell">${it.dosage || '-'}</span>
-            </td>
-            <td><code>${it.batch}</code></td>
-            <td>${fcFormatDate(it.expiry)}</td>
-            <td><strong>${it.qty}</strong> / <span style="color:#64748b;">${it.min}</span></td>
-            <td><span style="font-size:12px;">${it.staff || '-'}</span></td>
-            <td>${fcStatusBadge(it)}</td>
-            <td style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-success btn-sm" onclick="fcOpenMove('${it.id}', 'ENTRADA')" title="Entrada">+ Entrada</button>
-              <button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''} title="Dispensar">- Saída</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="fcOpenMove('${it.id}', 'VENCIDO')" ${it.qty <= 0 ? 'disabled' : ''} title="Baixa por Vencimento">Vencido</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="fcDeleteItem('${it.id}')" title="Excluir">🗑️</button>
-            </td>
-          </tr>
-        `).join('');
+        invBody.innerHTML = filtered.map(it => {
+          const uCost = Number(it.unitCost) || 0;
+          const subTotal = uCost * Number(it.qty);
+          return `
+            <tr>
+              <td><code>${it.ean || '-'}</code></td>
+              <td>
+                <strong>${it.name}</strong>
+                <span class="sub-cell">DCB: ${it.dcb || '-'} • ${it.category}</span>
+              </td>
+              <td>
+                ${it.form || '-'}
+                <span class="sub-cell">${it.dosage || '-'}</span>
+              </td>
+              <td><code>${it.batch}</code></td>
+              <td>${fcFormatDate(it.expiry)}</td>
+              <td><strong>${it.qty}</strong> / <span style="color:#64748b;">${it.min}</span></td>
+              <td>
+                <strong>${fcMoney(uCost)}</strong>
+                <span class="sub-cell">Total: ${fcMoney(subTotal)}</span>
+              </td>
+              <td><span style="font-size:12px;">${it.staff || '-'}</span></td>
+              <td>${fcStatusBadge(it)}</td>
+              <td style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-success btn-sm" onclick="fcOpenMove('${it.id}', 'ENTRADA')" title="Entrada">+ Entrada</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''} title="Dispensar">- Saída</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="fcOpenMove('${it.id}', 'VENCIDO')" ${it.qty <= 0 ? 'disabled' : ''} title="Baixa por Vencimento">Vencido</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fcDeleteItem('${it.id}')" title="Excluir">🗑️</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
       }
 
       const movBody = document.getElementById('movements-body');
       if (!moves.length) {
-        movBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Nenhuma movimentação registrada.</td></tr>`;
+        movBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#64748b;">Nenhuma movimentação registrada.</td></tr>`;
       } else {
-        movBody.innerHTML = [...moves].reverse().map(m => `
-          <tr>
-            <td>${m.date}</td>
-            <td>${fcOpBadge(m.type)}</td>
-            <td>
-              <strong>${m.name}</strong>
-              <span class="sub-cell">DCB: ${m.dcb || '-'}</span>
-            </td>
-            <td><code>${m.batch}</code></td>
-            <td><strong>${m.type === 'ENTRADA' ? '+' : '-'}${m.qty}</strong></td>
-            <td><span style="font-size:12px;">${m.staff || '-'}</span></td>
-            <td>${m.note || '-'}</td>
-          </tr>
-        `).join('');
+        movBody.innerHTML = [...moves].reverse().map(m => {
+          const mTotal = m.totalCost !== undefined ? Number(m.totalCost) : (Number(m.qty) * (Number(m.unitCost) || 0));
+          return `
+            <tr>
+              <td>${m.date}</td>
+              <td>${fcOpBadge(m.type)}</td>
+              <td>
+                <strong>${m.name}</strong>
+                <span class="sub-cell">DCB: ${m.dcb || '-'}</span>
+              </td>
+              <td><code>${m.batch}</code></td>
+              <td><strong>${m.type === 'ENTRADA' ? '+' : '-'}${m.qty}</strong></td>
+              <td><strong>${fcMoney(mTotal)}</strong><span class="sub-cell">Unit: ${fcMoney(m.unitCost)}</span></td>
+              <td><span style="font-size:12px;">${m.staff || '-'}</span></td>
+              <td>${m.note || '-'}</td>
+            </tr>
+          `;
+        }).join('');
       }
     }
 
@@ -1338,6 +1552,7 @@
       document.getElementById('item-dcb').value = prefill.dcb || '';
       document.getElementById('item-form').value = prefill.form || 'Solução Injetável';
       document.getElementById('item-dosage').value = prefill.dosage || '';
+      document.getElementById('item-cost').value = prefill.unitCost !== undefined ? Number(prefill.unitCost).toFixed(2) : '0.00';
       document.getElementById('item-min').value = prefill.min || 5;
 
       const container = document.getElementById('batches-rows-container');
@@ -1364,10 +1579,13 @@
       const dcb = document.getElementById('item-dcb').value.trim();
       const form = document.getElementById('item-form').value;
       const dosage = document.getElementById('item-dosage').value.trim();
+      const unitCost = Number(document.getElementById('item-cost').value) || 0;
       const min = Number(document.getElementById('item-min').value);
 
       const batchRows = [...document.querySelectorAll('#batches-rows-container .batch-row')];
-      const nowStr = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const now = new Date();
+      const nowStr = now.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const isoDate = now.toISOString().slice(0, 10);
 
       let savedCount = 0;
       batchRows.forEach((row, index) => {
@@ -1384,6 +1602,7 @@
           dcb,
           form,
           dosage,
+          unitCost,
           batch,
           expiry,
           qty,
@@ -1393,11 +1612,15 @@
         items.push(newItem);
         moves.push({
           date: nowStr,
+          isoDate,
           type: 'ENTRADA',
+          category,
           name: newItem.name,
           dcb: newItem.dcb,
           batch: newItem.batch,
           qty: newItem.qty,
+          unitCost,
+          totalCost: qty * unitCost,
           staff,
           note: batchRows.length > 1 ? `Cadastro inicial (${index + 1}/${batchRows.length} lotes)` : 'Cadastro inicial de lote'
         });
@@ -1408,6 +1631,12 @@
       fcCloseModal('modal-item');
       fcRender();
       fcToast(savedCount > 1 ? `${savedCount} lotes cadastrados com sucesso!` : 'Lote cadastrado com sucesso!');
+    }
+
+    function fcUpdateMoveCostPreview() {
+      const qty = Number(document.getElementById('move-qty').value) || 0;
+      const uCost = Number(document.getElementById('move-unit-cost').value) || 0;
+      document.getElementById('move-total-preview').textContent = fcMoney(qty * uCost);
     }
 
     function fcUpdateMoveTypeUI() {
@@ -1430,6 +1659,7 @@
         btn.className = 'btn btn-primary';
         btn.textContent = 'Confirmar Dispensação';
       }
+      fcUpdateMoveCostPreview();
     }
 
     function fcSwitchMoveBatch(newItemId) {
@@ -1438,10 +1668,11 @@
       document.getElementById('move-item-id').value = it.id;
       const isExpired = fcDaysTo(it.expiry) < 0;
       document.getElementById('move-type').value = isExpired ? 'VENCIDO' : 'SAIDA';
+      document.getElementById('move-unit-cost').value = (Number(it.unitCost) || 0).toFixed(2);
       document.getElementById('move-item-desc').innerHTML = `
         <strong>${it.name}</strong> <span style="color:#64748b;">(DCB: ${it.dcb || '-'})</span><br>
         ${it.form || ''} • ${it.dosage || ''}<br>
-        Lote: <code>${it.batch}</code> • Validade: <strong>${fcFormatDate(it.expiry)}</strong> • Saldo atual: <strong>${it.qty} un</strong>
+        Lote: <code>${it.batch}</code> • Validade: <strong>${fcFormatDate(it.expiry)}</strong> • Saldo: <strong>${it.qty} un</strong> • Custo Unit.: <strong>${fcMoney(it.unitCost)}</strong>
       `;
       fcUpdateMoveTypeUI();
     }
@@ -1458,6 +1689,7 @@
           dcb: it.dcb,
           form: it.form,
           dosage: it.dosage,
+          unitCost: it.unitCost,
           min: it.min
         });
       } else {
@@ -1471,10 +1703,11 @@
       fcPopulateStaffSelects();
       document.getElementById('move-item-id').value = id;
       document.getElementById('move-type').value = defaultType;
+      document.getElementById('move-unit-cost').value = (Number(it.unitCost) || 0).toFixed(2);
       document.getElementById('move-item-desc').innerHTML = `
         <strong>${it.name}</strong> <span style="color:#64748b;">(DCB: ${it.dcb || '-'})</span><br>
         ${it.form || ''} • ${it.dosage || ''}<br>
-        Lote: <code>${it.batch}</code> • Validade: <strong>${fcFormatDate(it.expiry)}</strong> • Saldo atual: <strong>${it.qty} un</strong>
+        Lote: <code>${it.batch}</code> • Validade: <strong>${fcFormatDate(it.expiry)}</strong> • Saldo: <strong>${it.qty} un</strong> • Custo Unit.: <strong>${fcMoney(it.unitCost)}</strong>
       `;
       document.getElementById('move-qty').value = 1;
       document.getElementById('move-note').value = '';
@@ -1503,6 +1736,7 @@
       const id = document.getElementById('move-item-id').value;
       const type = document.getElementById('move-type').value;
       const qty = Number(document.getElementById('move-qty').value);
+      const unitCost = Number(document.getElementById('move-unit-cost').value) || 0;
       const staff = document.getElementById('move-staff').value;
       const note = document.getElementById('move-note').value.trim();
       const it = items.find(x => x.id === id);
@@ -1516,6 +1750,7 @@
         it.qty -= qty;
       } else {
         it.qty += qty;
+        it.unitCost = unitCost;
       }
 
       const defaultNotes = {
@@ -1524,13 +1759,18 @@
         VENCIDO: 'Baixa por vencimento / descarte'
       };
 
+      const now = new Date();
       moves.push({
-        date: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        date: now.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        isoDate: now.toISOString().slice(0, 10),
         type,
+        category: it.category,
         name: it.name,
         dcb: it.dcb,
         batch: it.batch,
         qty,
+        unitCost,
+        totalCost: qty * unitCost,
         staff,
         note: note || defaultNotes[type]
       });
@@ -1538,7 +1778,7 @@
       fcSave();
       fcCloseModal('modal-move');
       fcRender();
-      fcToast(`${type === 'ENTRADA' ? 'Entrada' : type === 'VENCIDO' ? 'Baixa por vencimento' : 'Dispensação'} de ${qty} un registrada!`);
+      fcToast(`${type === 'ENTRADA' ? 'Entrada' : type === 'VENCIDO' ? 'Baixa por vencimento' : 'Dispensação'} de ${qty} un (${fcMoney(qty * unitCost)}) registrada!`);
     }
 
     function fcDeleteItem(id) {
@@ -1573,7 +1813,7 @@
         fcOpenMove(target.id, isExpired ? 'VENCIDO' : 'SAIDA', matches);
       } else {
         fcToast(parsed.batch
-          ? `Código 2D lido (Lote ${parsed.batch}). Adicione os lotes e quantidades abaixo.`
+          ? `Código 2D lido (Lote ${parsed.batch}). Adicione os lotes, custo e quantidades abaixo.`
           : 'Código não localizado. Cadastre um ou múltiplos lotes para este item.'
         );
         fcOpenNew(parsed);
@@ -1602,19 +1842,21 @@
         return d.toISOString().split('T')[0];
       };
       items = [
-        { id: 'demo1', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', form: 'Solução Injetável', dosage: '1,0 mmol/mL - Frasco 15mL', batch: 'GV2601A', expiry: addDays(28), qty: 14, min: 10, staff: 'João Vitor Fraga (Estagiário de Farmácia)' },
-        { id: 'demo2', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', form: 'Solução Injetável', dosage: '1,0 mmol/mL - Frasco 15mL', batch: 'GV2604B', expiry: addDays(195), qty: 32, min: 10, staff: 'Thamiris (Farmacêutica RT)' },
-        { id: 'demo3', ean: '7896004712345', category: 'Medicamento', name: 'Soro Fisiológico', dcb: 'Cloreto de Sódio 0,9%', form: 'Solução para Infusão Parenteral', dosage: '9 mg/mL - Bolsa 100mL', batch: 'SF9910', expiry: addDays(-4), qty: 6, min: 15, staff: 'João Vitor Fraga (Estagiário de Farmácia)' },
-        { id: 'demo4', ean: '7898216360112', category: 'Material Médico', name: 'Cateter Intravenoso', dcb: 'Dispositivo de Acesso Venoso 22G', form: 'Insumo / Dispositivo Médico', dosage: 'Calibre 22G - Estéril', batch: 'CT2208', expiry: addDays(340), qty: 85, min: 30, staff: 'Thamiris (Farmacêutica RT)' }
+        { id: 'demo1', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', form: 'Solução Injetável', dosage: '1,0 mmol/mL - Frasco 15mL', unitCost: 168.50, batch: 'GV2601A', expiry: addDays(28), qty: 14, min: 10, staff: 'João Vitor Fraga (Estagiário de Farmácia)' },
+        { id: 'demo2', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', form: 'Solução Injetável', dosage: '1,0 mmol/mL - Frasco 15mL', unitCost: 168.50, batch: 'GV2604B', expiry: addDays(195), qty: 32, min: 10, staff: 'Thamiris (Farmacêutica RT)' },
+        { id: 'demo3', ean: '7896004712345', category: 'Medicamento', name: 'Soro Fisiológico', dcb: 'Cloreto de Sódio 0,9%', form: 'Solução para Infusão Parenteral', dosage: '9 mg/mL - Bolsa 100mL', unitCost: 4.80, batch: 'SF9910', expiry: addDays(-4), qty: 6, min: 15, staff: 'João Vitor Fraga (Estagiário de Farmácia)' },
+        { id: 'demo4', ean: '7898216360112', category: 'Material Médico', name: 'Cateter Intravenoso', dcb: 'Dispositivo de Acesso Venoso 22G', form: 'Insumo / Dispositivo Médico', dosage: 'Calibre 22G - Estéril', unitCost: 2.35, batch: 'CT2208', expiry: addDays(340), qty: 85, min: 30, staff: 'Thamiris (Farmacêutica RT)' }
       ];
-      const todayStr = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const now = new Date();
+      const todayStr = now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const isoDate = now.toISOString().slice(0, 10);
       moves = [
-        { date: `${todayStr} 09:15`, type: 'ENTRADA', name: 'Gadovist', dcb: 'Gadobutrol', batch: 'GV2604B', qty: 32, staff: 'Thamiris (Farmacêutica RT)', note: 'Recebimento fornecedor' },
-        { date: `${todayStr} 11:40`, type: 'SAIDA', name: 'Gadovist', dcb: 'Gadobutrol', batch: 'GV2601A', qty: 4, staff: 'João Vitor Fraga (Estagiário de Farmácia)', note: 'Agenda RM Manhã (PVPS)' }
+        { date: `${todayStr} 09:15`, isoDate, type: 'ENTRADA', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', batch: 'GV2604B', qty: 32, unitCost: 168.50, totalCost: 5392.00, staff: 'Thamiris (Farmacêutica RT)', note: 'Recebimento fornecedor' },
+        { date: `${todayStr} 11:40`, isoDate, type: 'SAIDA', category: 'Contraste / Diagnóstico', name: 'Gadovist', dcb: 'Gadobutrol', batch: 'GV2601A', qty: 4, unitCost: 168.50, totalCost: 674.00, staff: 'João Vitor Fraga (Estagiário de Farmácia)', note: 'Agenda RM Manhã (PVPS)' }
       ];
       fcSave();
       fcRender();
-      fcToast('Dados de demonstração InsCer carregados!');
+      fcToast('Dados de demonstração com custos carregados!');
     }
 
     function fcExportJSON() {
@@ -1647,25 +1889,64 @@
     }
 
     function fcExportCSV() {
-      const header = ['EAN', 'Nome Referencia', 'DCB', 'Forma Farmaceutica', 'Posologia/Apresentacao', 'Categoria', 'Lote', 'Validade', 'Saldo', 'Minimo', 'Responsavel Cadastro'];
-      const rows = items.map(it => [
-        it.ean,
-        `"${it.name}"`,
-        `"${it.dcb || ''}"`,
-        `"${it.form || ''}"`,
-        `"${it.dosage || ''}"`,
-        `"${it.category}"`,
-        it.batch,
-        it.expiry,
-        it.qty,
-        it.min,
-        `"${it.staff || ''}"`
-      ].join(';'));
+      const header = ['EAN', 'Nome Referencia', 'DCB', 'Forma Farmaceutica', 'Posologia/Apresentacao', 'Categoria', 'Lote', 'Validade', 'Saldo', 'Minimo', 'Custo Unitario (R$)', 'Valor Total Lote (R$)', 'Responsavel Cadastro'];
+      const rows = items.map(it => {
+        const uCost = Number(it.unitCost) || 0;
+        const tCost = uCost * Number(it.qty);
+        return [
+          it.ean,
+          `"${it.name}"`,
+          `"${it.dcb || ''}"`,
+          `"${it.form || ''}"`,
+          `"${it.dosage || ''}"`,
+          `"${it.category}"`,
+          it.batch,
+          it.expiry,
+          it.qty,
+          it.min,
+          uCost.toFixed(2).replace('.', ','),
+          tCost.toFixed(2).replace('.', ','),
+          `"${it.staff || ''}"`
+        ].join(';');
+      });
       const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `estoque_pvps_inscer_${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `inventario_custos_inscer_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
+    }
+
+    function fcExportMonthlyCostCSV() {
+      const ym = document.getElementById('report-month').value || fcCurrentYearMonth();
+      const monthMoves = moves.filter(m => fcMoveMatchesMonth(m, ym));
+      if (!monthMoves.length) {
+        fcToast('Não há movimentações neste mês para exportar.');
+        return;
+      }
+      const header = ['Data/Hora', 'Operacao', 'Nome Referencia', 'DCB', 'Categoria', 'Lote', 'Quantidade', 'Custo Unitario (R$)', 'Custo Total (R$)', 'Responsavel', 'Observacao'];
+      const rows = monthMoves.map(m => {
+        const uCost = Number(m.unitCost) || 0;
+        const tCost = m.totalCost !== undefined ? Number(m.totalCost) : (Number(m.qty) * uCost);
+        return [
+          m.date,
+          m.type,
+          `"${m.name}"`,
+          `"${m.dcb || ''}"`,
+          `"${m.category || ''}"`,
+          m.batch,
+          m.qty,
+          uCost.toFixed(2).replace('.', ','),
+          tCost.toFixed(2).replace('.', ','),
+          `"${m.staff || ''}"`,
+          `"${m.note || ''}"`
+        ].join(';');
+      });
+      const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `relatorio_custos_mensal_inscer_${ym}.csv`;
+      a.click();
+      fcToast(`Relatório financeiro de ${ym} exportado!`);
     }
 
     function fcResetAll() {
@@ -1679,6 +1960,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('today-badge').textContent = '📅 ' + new Date().toLocaleDateString('pt-BR');
+      document.getElementById('report-month').value = fcCurrentYearMonth();
       fcLoad();
       fcPopulateStaffSelects();
       fcRender();
