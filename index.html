@@ -263,11 +263,21 @@
 <body>
 
   <aside>
-    <div class="brand">
-<div class="brand-icon" title="InsCer - Instituto do Cérebro PUCRS"><img src="logo-inscer.png?v=3" alt="InsCer" width="34" height="34" style="width:34px; height:34px; display:block; object-fit:contain;"></div>      <div>
-        <h1>FarmaControl</h1>
-        <span>CEPIC • InsCer</span>
-    </div>
+   <aside style="width: 245px !important; min-width: 245px !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; overflow: hidden !important;">
+      <div class="brand" style="display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important; width: 100% !important; padding: 4px 6px 18px !important; border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important; margin-bottom: 16px !important;">
+        <div class="brand-icon" title="InsCer - Instituto do Cérebro PUCRS" style="width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; background-color: rgba(255, 255, 255, 0.16) !important; border: 1px solid rgba(255, 255, 255, 0.28) !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; padding: 5px !important;">
+          <img src="logo-inscer.png?v=4" alt="InsCer" width="34" height="34" style="width: 34px !important; height: 34px !important; display: block !important; object-fit: contain !important;">
+        </div>
+        <div>
+          <h1 style="margin: 0; font-size: 16px; color: #ffffff;">FarmaControl</h1>
+          <span style="font-size: 11px; color: rgba(255, 255, 255, 0.85);">CEPIC • InsCer</span>
+        </div>
+      </div>
+      <nav style="width: 100% !important; display: flex !important; flex-direction: column !important; gap: 8px !important;">
+        <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')" style="width: 100% !important; justify-content: flex-start !important;">📊 Painel Geral</button>
+        <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')" style="width: 100% !important; justify-content: flex-start !important;">💊 Estoque PVPS</button>
+        <button type="button" id="nav-movements" class="nav-btn" onclick="fcTab('movements')" style="width: 100% !important; justify-content: flex-start !important;">📋 Auditoria</button>
+        <button type="button" id="nav-backup" class="nav-btn" onclick="fcTab('backup')" style="width: 100% !important; justify-content: flex-start !important;">💾 Backup &amp; Dados</button>
     <nav>
       <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')">📊 Painel Geral</button>
       <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')">💊 Estoque PVPS</button>
