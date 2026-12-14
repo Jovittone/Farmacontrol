@@ -194,4 +194,874 @@
     }
     .card-box-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
     .card-box-title { font-size: 15.5px; font-weight: 700; color: #0f172a; }
-    .card-box-sub { font-size: 12px; color: var(--text-muted); margin-top: 2
+    .card-box-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Layout Gráfico de Linha + Métricas Laterais */
+    .flow-layout { display: flex; align-items: center; gap: 20px; }
+    .flow-metrics { min-width: 130px; display: flex; flex-direction: column; gap: 18px; }
+    .flow-metric-item .num { font-size: 24px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .flow-metric-item .desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .flow-legend { display: flex; gap: 14px; font-size: 12px; font-weight: 600; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+    /* Donut Chart Container */
+    .donut-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .donut-legend { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 14px; font-size: 12px; }
+    .donut-legend-item { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); }
+    .donut-legend-item strong { color: var(--text-main); }
+
+    /* Filtros & Tabelas */
+    .filter-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+    .filter-row input, .filter-row select {
+      padding: 9px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 13px;
+      background: #ffffff;
+      outline: none;
+    }
+    .filter-row input:focus, .filter-row select:focus { border-color: var(--inscer-teal); }
+
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 12px 14px; background-color: #f8fafc; color: var(--text-muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border-soft); }
+    td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr:hover td { background-color: #f8fafc; }
+
+    /* Badges PVPS */
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .badge-ok { background: rgba(3, 172, 132, 0.14); color: #017a6c; }
+    .badge-warn { background: rgba(253, 197, 51, 0.24); color: #9a6700; }
+    .badge-danger { background: rgba(229, 38, 43, 0.14); color: #b91c1c; }
+    .badge-pvps { background: rgba(116, 201, 227, 0.24); color: #0369a1; margin-left: 5px; }
+
+    /* Modais */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #ffffff; width: 100%; max-width: 520px; border-radius: 22px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
+    .modal-header h3 { font-size: 17px; color: #0f172a; }
+    .close-btn { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .form-group input, .form-group select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+    /* Toast */
+    #toast-box { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #0f172a; color: white; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 500; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18); border-left: 4px solid var(--inscer-teal); }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      aside { width: 100%; min-width: 100%; }
+      main { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="brand">
+      <div class="brand-icon" title="InsCer - Instituto do Cérebro PUCRS">
+        <img src="logo-inscer.png?v=5" alt="InsCer">
+      </div>
+      <div>
+        <h1>FarmaControl</h1>
+        <span>CEPIC • InsCer</span>
+      </div>
+    </div>
+    <nav>
+      <button type="button" id="nav-dashboard" class="nav-btn active" onclick="fcTab('dashboard')">📊 Painel Geral</button>
+      <button type="button" id="nav-inventory" class="nav-btn" onclick="fcTab('inventory')">💊 Estoque PVPS</button>
+      <button type="button" id="nav-movements" class="nav-btn" onclick="fcTab('movements')">📋 Auditoria</button>
+      <button type="button" id="nav-backup" class="nav-btn" onclick="fcTab('backup')">💾 Backup &amp; Dados</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>Offline Local</div>
+      <div id="js-status" style="margin-top:4px; opacity:0.85;">JS Ativo ✓</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="scanner-bar">
+      <div class="scanner-icon">🔫</div>
+      <label for="barcode-input">Bipagem USB:</label>
+      <input type="text" id="barcode-input" placeholder="Clique e bipe o código de barras (EAN)..." autocomplete="off">
+      <button type="button" class="btn btn-primary" onclick="fcScan()">Bipar / Buscar</button>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="section-header">
+        <div>
+          <h2>Dashboard Farmacêutico</h2>
+          <p class="section-subtitle">Monitoramento PVPS, fluxo de dispensação e alertas de estoque.</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="today-badge" style="font-size:12px; color:#475569; background:#ffffff; padding:8px 14px; border-radius:12px; border:1px solid #e2e8f0; font-weight:600;"></span>
+          <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Novo Cadastro</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card teal">
+          <div class="kpi-icon-circle">📦</div>
+          <div class="kpi-info">
+            <div class="value" id="kpi-total-items">0</div>
+            <div class="label">Lotes Ativos</div>
+          </div>
+        </div>
+        <div class="kpi-card cyan">
+          <div class="kpi-icon-circle">💊</div>
+          <div class="kpi-info">
+            <div class="value" id="kpi-total-units">0</div>
+            <div class="label">Unidades Disponíveis</div>
+          </div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-icon-circle">⏳</div>
+          <div class="kpi-info">
+            <div class="value" id="kpi-expiring">0</div>
+            <div class="label">Atenção Validade</div>
+          </div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-icon-circle">⚠️</div>
+          <div class="kpi-info">
+            <div class="value" id="kpi-low-stock">0</div>
+            <div class="label">Abaixo do Mínimo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card-box" style="margin-bottom:0;">
+          <div class="card-box-header">
+            <div>
+              <div class="card-box-title">Fluxo de Movimentações</div>
+              <div class="card-box-sub">Entradas e saídas nos últimos 7 dias</div>
+            </div>
+            <div class="flow-legend">
+              <span><i class="legend-dot" style="background:#01A08E;"></i>Entradas</span>
+              <span><i class="legend-dot" style="background:#F5A057;"></i>Saídas</span>
+            </div>
+          </div>
+          <div class="flow-layout">
+            <div class="flow-metrics">
+              <div class="flow-metric-item">
+                <div class="num" id="metric-in-7d">0</div>
+                <div class="desc">Unidades Recebidas</div>
+              </div>
+              <div class="flow-metric-item">
+                <div class="num" id="metric-out-7d">0</div>
+                <div class="desc">Unidades Dispensadas</div>
+              </div>
+            </div>
+            <div id="line-chart-container" style="flex:1; min-width:0;"></div>
+          </div>
+        </div>
+
+        <div class="card-box" style="margin-bottom:0;">
+          <div class="card-box-header">
+            <div>
+              <div class="card-box-title">Saúde PVPS</div>
+              <div class="card-box-sub">Distribuição por validade</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div id="donut-chart-container"></div>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-box-header">
+          <div>
+            <div class="card-box-title">Prioridade de Dispensação (PVPS — Primeiro que Vence, Primeiro que Sai)</div>
+            <div class="card-box-sub">Lotes ordenados automaticamente pelo vencimento mais próximo</div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicamento / Insumo</th>
+                <th>Lote</th>
+                <th>Validade</th>
+                <th>Status</th>
+                <th>Saldo</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-pvps-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ESTOQUE PVPS -->
+    <section id="view-inventory" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Estoque Completo (PVPS)</h2>
+          <p class="section-subtitle">Gerencie lotes, entradas e dispensações individuais.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="fcOpenNew()">+ Cadastrar Lote</button>
+      </div>
+
+      <div class="card-box">
+        <div class="filter-row">
+          <input type="text" id="search-input" placeholder="Buscar por nome, lote ou EAN..." style="flex:1; min-width:220px;" oninput="fcRender()">
+          <select id="filter-category" onchange="fcRender()">
+            <option value="">Todas as Categorias</option>
+            <option value="Medicamento">Medicamento</option>
+            <option value="Contraste / Diagnóstico">Contraste / Diagnóstico</option>
+            <option value="Material Médico">Material Médico</option>
+            <option value="Controlado">Controlado</option>
+          </select>
+          <select id="filter-status" onchange="fcRender()">
+            <option value="">Todos os Status</option>
+            <option value="expired">Vencidos</option>
+            <option value="warning">Atenção (&le; 60 dias)</option>
+            <option value="low">Estoque Mínimo</option>
+          </select>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>EAN</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Lote</th>
+                <th>Validade</th>
+                <th>Saldo / Mín.</th>
+                <th>Status</th>
+                <th>Movimentar</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: AUDITORIA -->
+    <section id="view-movements" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Histórico de Movimentações</h2>
+          <p class="section-subtitle">Rastreabilidade completa de entradas, dispensações e ajustes.</p>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Operação</th>
+                <th>Produto</th>
+                <th>Lote</th>
+                <th>Qtd</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="movements-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: BACKUP -->
+    <section id="view-backup" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Backup &amp; Gestão de Dados</h2>
+          <p class="section-subtitle">Exporte planilhas CSV ou restaure o banco de dados local.</p>
+        </div>
+      </div>
+      <div class="card-box">
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px; line-height:1.5;">
+          Os dados são gravados localmente neste navegador. Exporte regularmente uma cópia de segurança em <strong>JSON</strong> ou gere a planilha em <strong>CSV</strong> para prestação de contas.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="fcExportJSON()">⬇️ Exportar Backup (.json)</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file').click()">⬆️ Restaurar Backup (.json)</button>
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="fcImportJSON(event)">
+          <button type="button" class="btn btn-success" onclick="fcExportCSV()">📊 Exportar Planilha (.csv)</button>
+          <button type="button" class="btn btn-outline" onclick="fcSeedDemo()">🧪 Carregar Dados Exemplo</button>
+          <button type="button" class="btn btn-danger" onclick="fcResetAll()">🗑️ Limpar Banco</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL NOVO / EDITAR -->
+  <div id="modal-item" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-item-title">Cadastrar Novo Lote</h3>
+        <button type="button" class="close-btn" onclick="fcCloseModal('modal-item')">&times;</button>
+      </div>
+      <form onsubmit="fcSaveItem(event)">
+        <input type="hidden" id="item-id">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Código de Barras (EAN)</label>
+            <input type="text" id="item-ean" placeholder="Ex: 7891234567890">
+          </div>
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="item-category">
+              <option value="Medicamento">Medicamento</option>
+              <option value="Contraste / Diagnóstico">Contraste / Diagnóstico</option>
+              <option value="Material Médico">Material Médico</option>
+              <option value="Controlado">Controlado</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Nome do Medicamento / Insumo *</label>
+            <input type="text" id="item-name" required placeholder="Ex: Gadovist 1,0 mmol/mL - Frasco 15mL">
+          </div>
+          <div class="form-group">
+            <label>Lote *</label>
+            <input type="text" id="item-batch" required placeholder="Ex: L2026A">
+          </div>
+          <div class="form-group">
+            <label>Data de Validade *</label>
+            <input type="date" id="item-expiry" required>
+          </div>
+          <div class="form-group">
+            <label>Quantidade Inicial *</label>
+            <input type="number" id="item-qty" min="0" required value="10">
+          </div>
+          <div class="form-group">
+            <label>Estoque Mínimo de Alerta *</label>
+            <input type="number" id="item-min" min="0" required value="5">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fcCloseModal('modal-item')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar no Estoque</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL MOVIMENTAÇÃO -->
+  <div id="modal-move" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-move-title">Movimentar Estoque</h3>
+        <button type="button" class="close-btn" onclick="fcCloseModal('modal-move')">&times;</button>
+      </div>
+      <form onsubmit="fcConfirmMove(event)">
+        <input type="hidden" id="move-item-id">
+        <input type="hidden" id="move-type">
+        <p id="move-item-desc" style="font-size:13.5px; margin-bottom:14px; color:#334155; background:#f1f5f9; padding:12px; border-radius:12px;"></p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Quantidade *</label>
+            <input type="number" id="move-qty" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label>Motivo / Destino</label>
+            <input type="text" id="move-note" placeholder="Ex: Dispensação / Recebimento">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fcCloseModal('modal-move')">Cancelar</button>
+          <button type="submit" id="move-submit-btn" class="btn btn-primary">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-box"></div>
+
+  <script>
+    const DB_ITEMS = 'farmacontrol_inscer_items_v1';
+    const DB_MOVES = 'farmacontrol_inscer_moves_v1';
+
+    let items = [];
+    let moves = [];
+
+    function fcLoad() {
+      try {
+        items = JSON.parse(localStorage.getItem(DB_ITEMS) || '[]');
+        moves = JSON.parse(localStorage.getItem(DB_MOVES) || '[]');
+      } catch (e) {
+        items = [];
+        moves = [];
+      }
+    }
+
+    function fcSave() {
+      try {
+        localStorage.setItem(DB_ITEMS, JSON.stringify(items));
+        localStorage.setItem(DB_MOVES, JSON.stringify(moves));
+      } catch (e) {}
+    }
+
+    function fcToast(msg) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function fcTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const view = document.getElementById('view-' + tabName);
+      const btn = document.getElementById('nav-' + tabName);
+      if (view) view.classList.add('active');
+      if (btn) btn.classList.add('active');
+      fcRender();
+    }
+
+    function fcDaysTo(dateStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const exp = new Date(y, m - 1, d);
+      return Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function fcFormatDate(dateStr) {
+      if (!dateStr) return '-';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function fcStatusBadge(item) {
+      const days = fcDaysTo(item.expiry);
+      if (days < 0) return `<span class="badge badge-danger">Vencido (${Math.abs(days)}d)</span>`;
+      if (days <= 60) return `<span class="badge badge-warn">Vence em ${days}d</span>`;
+      return `<span class="badge badge-ok">Regular (${days}d)</span>`;
+    }
+
+    function fcRenderCharts() {
+      // 1. Gráfico de Linhas Suaves (Últimos 7 dias)
+      const labels = [];
+      const inData = [];
+      const outData = [];
+      let sumIn = 0, sumOut = 0;
+
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        labels.push(key);
+        let dayIn = 0, dayOut = 0;
+        moves.forEach(m => {
+          if (m.date && m.date.startsWith(key)) {
+            if (m.type === 'ENTRADA') dayIn += Number(m.qty);
+            if (m.type === 'SAIDA') dayOut += Number(m.qty);
+          }
+        });
+        inData.push(dayIn);
+        outData.push(dayOut);
+        sumIn += dayIn;
+        sumOut += dayOut;
+      }
+
+      document.getElementById('metric-in-7d').textContent = sumIn;
+      document.getElementById('metric-out-7d').textContent = sumOut;
+
+      const maxVal = Math.max(5, ...inData, ...outData);
+      const W = 420, H = 175, padL = 28, padR = 14, padT = 16, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const getPts = (arr) => arr.map((v, idx) => {
+        const x = padL + (idx / 6) * plotW;
+        const y = padT + plotH - (v / maxVal) * plotH;
+        return [x, y];
+      });
+
+      const smoothPath = (pts) => {
+        if (!pts.length) return '';
+        let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const xc = (pts[i][0] + pts[i + 1][0]) / 2;
+          d += ` C ${xc.toFixed(1)} ${pts[i][1].toFixed(1)}, ${xc.toFixed(1)} ${pts[i + 1][1].toFixed(1)}, ${pts[i + 1][0].toFixed(1)} ${pts[i + 1][1].toFixed(1)}`;
+        }
+        return d;
+      };
+
+      const ptsIn = getPts(inData);
+      const ptsOut = getPts(outData);
+      const pathIn = smoothPath(ptsIn);
+      const pathOut = smoothPath(ptsOut);
+      const areaIn = `${pathIn} L ${ptsIn[6][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ptsIn[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      let gridLines = '';
+      for (let g = 0; g <= 3; g++) {
+        const gy = padT + (g / 3) * plotH;
+        const gVal = Math.round(maxVal - (g / 3) * maxVal);
+        gridLines += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#f1f5f9" stroke-width="1"/>`;
+        gridLines += `<text x="${padL - 6}" y="${gy + 3}" text-anchor="end" font-size="9.5" fill="#94a3b8">${gVal}</text>`;
+      }
+
+      const xLabels = labels.map((lb, idx) => {
+        const lx = padL + (idx / 6) * plotW;
+        return `<text x="${lx}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#94a3b8">${lb}</text>`;
+      }).join('');
+
+      document.getElementById('line-chart-container').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+          <defs>
+            <linearGradient id="gradIn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#01A08E" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#01A08E" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaIn}" fill="url(#gradIn)"/>
+          <path d="${pathIn}" fill="none" stroke="#01A08E" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="${pathOut}" fill="none" stroke="#F5A057" stroke-width="2.6" stroke-linecap="round"/>
+          ${xLabels}
+        </svg>
+      `;
+
+      // 2. Gráfico Donut (Saúde PVPS)
+      let okCount = 0, warnCount = 0, expCount = 0, lowCount = 0;
+      items.forEach(it => {
+        const d = fcDaysTo(it.expiry);
+        if (d < 0) expCount++;
+        else if (d <= 60) warnCount++;
+        else okCount++;
+        if (it.qty <= it.min) lowCount++;
+      });
+
+      const total = items.length || 1;
+      const pctOk = items.length ? Math.round((okCount / items.length) * 100) : 100;
+      const R = 52, C = 2 * Math.PI * R;
+
+      const segs = [
+        { val: okCount, color: '#01A08E', label: 'Regulares' },
+        { val: warnCount, color: '#FDC533', label: 'Atenção ≤60d' },
+        { val: expCount, color: '#E5262B', label: 'Vencidos' },
+        { val: lowCount, color: '#74C9E3', label: 'Mínimo' }
+      ];
+
+      let offset = 0;
+      let circles = '';
+      if (!items.length) {
+        circles = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="#01A08E" stroke-width="14"/>`;
+      } else {
+        segs.forEach(s => {
+          const dash = (s.val / total) * C;
+          if (dash > 0) {
+            circles += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${s.color}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+            offset += dash;
+          }
+        });
+      }
+
+      document.getElementById('donut-chart-container').innerHTML = `
+        <svg viewBox="0 0 140 140" width="140" height="140">
+          <circle cx="70" cy="70" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="14"/>
+          ${circles}
+          <text x="70" y="68" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">${pctOk}%</text>
+          <text x="70" y="83" text-anchor="middle" font-size="10" fill="#64748b">Regulares</text>
+        </svg>
+      `;
+
+      document.getElementById('donut-legend').innerHTML = segs.map(s => `
+        <div class="donut-legend-item">
+          <span><i class="legend-dot" style="background:${s.color};"></i>${s.label}</span>
+          <strong>${s.val}</strong>
+        </div>
+      `).join('');
+    }
+
+    function fcRender() {
+      const sorted = [...items].sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
+      const totalUnits = sorted.reduce((acc, it) => acc + Number(it.qty), 0);
+      const expiring = sorted.filter(it => fcDaysTo(it.expiry) <= 60).length;
+      const lowStock = sorted.filter(it => Number(it.qty) <= Number(it.min)).length;
+
+      document.getElementById('kpi-total-items').textContent = sorted.length;
+      document.getElementById('kpi-total-units').textContent = totalUnits;
+      document.getElementById('kpi-expiring').textContent = expiring;
+      document.getElementById('kpi-low-stock').textContent = lowStock;
+
+      fcRenderCharts();
+
+      const dashBody = document.getElementById('dashboard-pvps-body');
+      if (!sorted.length) {
+        dashBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:26px; color:#64748b;">Nenhum lote cadastrado. Clique em <strong>+ Novo Cadastro</strong> ou carregue dados de exemplo em Backup.</td></tr>`;
+      } else {
+        dashBody.innerHTML = sorted.slice(0, 8).map((it, idx) => `
+          <tr>
+            <td><strong>${it.name}</strong>${idx === 0 && it.qty > 0 ? '<span class="badge badge-pvps">1º PVPS</span>' : ''}</td>
+            <td><code>${it.batch}</code></td>
+            <td>${fcFormatDate(it.expiry)}</td>
+            <td>${fcStatusBadge(it)}</td>
+            <td><strong>${it.qty}</strong> un</td>
+            <td><button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''}>Dispensar</button></td>
+          </tr>
+        `).join('');
+      }
+
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const cat = document.getElementById('filter-category')?.value || '';
+      const st = document.getElementById('filter-status')?.value || '';
+
+      const filtered = sorted.filter(it => {
+        const matchQ = it.name.toLowerCase().includes(q) || it.batch.toLowerCase().includes(q) || (it.ean || '').toLowerCase().includes(q);
+        const matchCat = !cat || it.category === cat;
+        const d = fcDaysTo(it.expiry);
+        let matchSt = true;
+        if (st === 'expired') matchSt = d < 0;
+        if (st === 'warning') matchSt = d >= 0 && d <= 60;
+        if (st === 'low') matchSt = Number(it.qty) <= Number(it.min);
+        return matchQ && matchCat && matchSt;
+      });
+
+      const invBody = document.getElementById('inventory-body');
+      if (!filtered.length) {
+        invBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#64748b;">Nenhum item encontrado para este filtro.</td></tr>`;
+      } else {
+        invBody.innerHTML = filtered.map(it => `
+          <tr>
+            <td><code>${it.ean || '-'}</code></td>
+            <td><strong>${it.name}</strong></td>
+            <td>${it.category}</td>
+            <td><code>${it.batch}</code></td>
+            <td>${fcFormatDate(it.expiry)}</td>
+            <td><strong>${it.qty}</strong> / <span style="color:#64748b;">${it.min}</span></td>
+            <td>${fcStatusBadge(it)}</td>
+            <td style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-success btn-sm" onclick="fcOpenMove('${it.id}', 'ENTRADA')" title="Entrada">+ Entrada</button>
+              <button type="button" class="btn btn-warning btn-sm" onclick="fcOpenMove('${it.id}', 'SAIDA')" ${it.qty <= 0 ? 'disabled' : ''} title="Saída">- Saída</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fcDeleteItem('${it.id}')" title="Excluir">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const movBody = document.getElementById('movements-body');
+      if (!moves.length) {
+        movBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Nenhuma movimentação registrada.</td></tr>`;
+      } else {
+        movBody.innerHTML = [...moves].reverse().map(m => `
+          <tr>
+            <td>${m.date}</td>
+            <td><span class="badge ${m.type === 'ENTRADA' ? 'badge-ok' : 'badge-warn'}">${m.type}</span></td>
+            <td><strong>${m.name}</strong></td>
+            <td><code>${m.batch}</code></td>
+            <td><strong>${m.type === 'ENTRADA' ? '+' : '-'}${m.qty}</strong></td>
+            <td>${m.note || '-'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function fcOpenNew(prefillEan = '') {
+      document.getElementById('item-id').value = '';
+      document.getElementById('item-ean').value = prefillEan;
+      document.getElementById('item-name').value = '';
+      document.getElementById('item-batch').value = '';
+      document.getElementById('item-expiry').value = '';
+      document.getElementById('item-qty').value = 10;
+      document.getElementById('item-min').value = 5;
+      document.getElementById('modal-item').classList.add('open');
+    }
+
+    function fcCloseModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function fcSaveItem(e) {
+      e.preventDefault();
+      const newItem = {
+        id: 'id_' + Date.now(),
+        ean: document.getElementById('item-ean').value.trim(),
+        category: document.getElementById('item-category').value,
+        name: document.getElementById('item-name').value.trim(),
+        batch: document.getElementById('item-batch').value.trim(),
+        expiry: document.getElementById('item-expiry').value,
+        qty: Number(document.getElementById('item-qty').value),
+        min: Number(document.getElementById('item-min').value)
+      };
+      items.push(newItem);
+      moves.push({
+        date: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        type: 'ENTRADA',
+        name: newItem.name,
+        batch: newItem.batch,
+        qty: newItem.qty,
+        note: 'Cadastro inicial de lote'
+      });
+      fcSave();
+      fcCloseModal('modal-item');
+      fcRender();
+      fcToast('Lote cadastrado com sucesso!');
+    }
+
+    function fcOpenMove(id, type) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('move-item-id').value = id;
+      document.getElementById('move-type').value = type;
+      document.getElementById('modal-move-title').textContent = type === 'ENTRADA' ? 'Registrar Entrada no Lote' : 'Dispensar / Baixar do Lote (PVPS)';
+      document.getElementById('move-item-desc').innerHTML = `<strong>${it.name}</strong><br>Lote: <code>${it.batch}</code> • Validade: ${fcFormatDate(it.expiry)} • Saldo atual: <strong>${it.qty} un</strong>`;
+      document.getElementById('move-qty').value = 1;
+      document.getElementById('move-qty').max = type === 'SAIDA' ? it.qty : 99999;
+      document.getElementById('move-note').value = '';
+      document.getElementById('modal-move').classList.add('open');
+    }
+
+    function fcConfirmMove(e) {
+      e.preventDefault();
+      const id = document.getElementById('move-item-id').value;
+      const type = document.getElementById('move-type').value;
+      const qty = Number(document.getElementById('move-qty').value);
+      const note = document.getElementById('move-note').value.trim();
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+
+      if (type === 'SAIDA') {
+        if (qty > it.qty) {
+          fcToast('Quantidade maior que o saldo disponível!');
+          return;
+        }
+        it.qty -= qty;
+      } else {
+        it.qty += qty;
+      }
+
+      moves.push({
+        date: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        type,
+        name: it.name,
+        batch: it.batch,
+        qty,
+        note: note || (type === 'ENTRADA' ? 'Reposição de estoque' : 'Dispensação clínica')
+      });
+
+      fcSave();
+      fcCloseModal('modal-move');
+      fcRender();
+      fcToast(`${type === 'ENTRADA' ? 'Entrada' : 'Saída'} de ${qty} un registrada!`);
+    }
+
+    function fcDeleteItem(id) {
+      if (!confirm('Remover este lote do estoque?')) return;
+      items = items.filter(x => x.id !== id);
+      fcSave();
+      fcRender();
+      fcToast('Lote removido.');
+    }
+
+    function fcScan() {
+      const input = document.getElementById('barcode-input');
+      const code = input.value.trim();
+      if (!code) return;
+      input.value = '';
+
+      const matches = items
+        .filter(it => (it.ean === code || it.batch.toLowerCase() === code.toLowerCase()) && it.qty > 0)
+        .sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
+
+      if (matches.length > 0) {
+        fcToast(`PVPS: Lote ${matches[0].batch} selecionado (vence em ${fcFormatDate(matches[0].expiry)})`);
+        fcOpenMove(matches[0].id, 'SAIDA');
+      } else {
+        fcToast('Código não localizado no saldo ativo. Abrindo cadastro...');
+        fcOpenNew(code);
+      }
+    }
+
+    document.getElementById('barcode-input').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fcScan();
+      }
+    });
+
+    function fcSeedDemo() {
+      const addDays = (n) => {
+        const d = new Date();
+        d.setDate(d.getDate() + n);
+        return d.toISOString().split('T')[0];
+      };
+      items = [
+        { id: 'demo1', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2601A', expiry: addDays(28), qty: 14, min: 10 },
+        { id: 'demo2', ean: '7891106910421', category: 'Contraste / Diagnóstico', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2604B', expiry: addDays(195), qty: 32, min: 10 },
+        { id: 'demo3', ean: '7896004712345', category: 'Medicamento', name: 'Cloreto de Sódio 0,9% 100mL Sistema Fechado', batch: 'SF9910', expiry: addDays(12), qty: 8, min: 15 },
+        { id: 'demo4', ean: '7898216360112', category: 'Material Médico', name: 'Escalpe / Cateter Intravenoso 22G', batch: 'CT2208', expiry: addDays(340), qty: 85, min: 30 }
+      ];
+      const todayStr = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      moves = [
+        { date: `${todayStr} 09:15`, type: 'ENTRADA', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2604B', qty: 32, note: 'Recebimento fornecedor' },
+        { date: `${todayStr} 11:40`, type: 'SAIDA', name: 'Gadovist 1,0 mmol/mL (Frasco 15mL)', batch: 'GV2601A', qty: 4, note: 'Agenda RM Manhã (PVPS)' }
+      ];
+      fcSave();
+      fcRender();
+      fcToast('Dados de demonstração InsCer carregados!');
+    }
+
+    function fcExportJSON() {
+      const blob = new Blob([JSON.stringify({ items, moves }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `farmacontrol_inscer_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function fcImportJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.items)) items = data.items;
+          if (Array.isArray(data.moves)) moves = data.moves;
+          fcSave();
+          fcRender();
+          fcToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          fcToast('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function fcExportCSV() {
+      const header = ['EAN', 'Produto', 'Categoria', 'Lote', 'Validade', 'Saldo', 'Minimo'];
+      const rows = items.map(it => [it.ean, `"${it.name}"`, `"${it.category}"`, it.batch, it.expiry, it.qty, it.min].join(';'));
+      const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `estoque_pvps_inscer_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function fcResetAll() {
+      if (!confirm('Apagar todos os lotes e histórico deste navegador?')) return;
+      items = [];
+      moves = [];
+      fcSave();
+      fcRender();
+      fcToast('Banco de dados limpo.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('today-badge').textContent = '📅 ' + new Date().toLocaleDateString('pt-BR');
+      fcLoad();
+      fcRender();
+    });
+  </script>
+</body>
+</html>
